@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ServiceCard } from "@/components/ServiceCard";
 import { TestimonialCard } from "@/components/TestimonialCard";
-import { TrustBadge } from "@/components/TrustBadge";
-import { Navbar } from "@/components/Navbar";
 import {
   Heart,
   Users,
@@ -19,51 +17,70 @@ import {
   DollarSign,
   Headphones,
   Star,
+  ArrowRight,
+  Sparkles,
+  ChevronRight,
+  MapPin,
+  MessageCircle,
 } from "lucide-react";
 import heroImage from "@/assets/hero-care.jpg";
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import Footer from "@/components/Footer";
+import { cn } from "@/lib/utils";
 
 const Index = () => {
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
 
   const services = [
     {
       icon: Users,
       title: "Patient Attendants",
-      description: "Professional male & female caregivers for home and hospital patient care",
+      description:
+        "Professional male & female caregivers for home and hospital patient care",
     },
     {
       icon: Baby,
       title: "Trained Ayas for Mother & Baby",
-      description: "Experienced Ayas for newborn care and postnatal mother support at home",
+      description:
+        "Experienced Ayas for newborn care and postnatal mother support at home",
     },
     {
       icon: Stethoscope,
       title: "Qualified Nurses",
-      description: "Certified nurses for home nursing, medical support & post-surgery care",
+      description:
+        "Certified nurses for home nursing, medical support & post-surgery care",
     },
     {
       icon: Clock,
       title: "24×7 Patient Care",
-      description: "Round-the-clock emergency care, bedridden support & critical patient monitoring",
+      description:
+        "Round-the-clock emergency care, bedridden support & critical patient monitoring",
     },
     {
       icon: Heart,
       title: "Elderly Home Care",
-      description: "Compassionate care for seniors with dignity, safety & personalized attention",
+      description:
+        "Compassionate care for seniors with dignity, safety & personalized attention",
     },
     {
       icon: Home,
       title: "Housekeepers & Helpers",
-      description: "Trusted domestic helpers, housekeepers & labour staff for home management",
+      description:
+        "Trusted domestic helpers, housekeepers & labour staff for home management",
     },
     {
       icon: Briefcase,
       title: "Office Manpower",
-      description: "Professional staff for offices, organizations & administrative roles",
+      description:
+        "Professional staff for offices, organizations & administrative roles",
     },
     {
       icon: UserCheck,
       title: "Clinical Support Staff",
-      description: "Hospital and clinic manpower for healthcare facility support services",
+      description:
+        "Hospital and clinic manpower for healthcare facility support services",
     },
   ];
 
@@ -94,273 +111,531 @@ const Index = () => {
     },
   ];
 
+  const whyChooseUs = [
+    {
+      icon: Award,
+      title: "Govt. Registered Agency",
+      description:
+        "Licensed and verified by government authorities for your safety",
+    },
+    {
+      icon: UserCheck,
+      title: "Verified & Trained Staff",
+      description:
+        "Background-checked professionals with proper training certifications",
+    },
+    {
+      icon: DollarSign,
+      title: "Affordable & Transparent",
+      description:
+        "Honest pricing with no hidden charges, quality care within budget",
+    },
+    {
+      icon: Headphones,
+      title: "24×7 Support Available",
+      description:
+        "Round-the-clock assistance for emergency and regular care needs",
+    },
+    {
+      icon: Heart,
+      title: "Trusted by Families",
+      description:
+        "Serving Howrah & Kolkata with care and dedication since 2010",
+    },
+    {
+      icon: Clock,
+      title: "Quick Response Time",
+      description: "Fast arrangement of caregivers when you need them most",
+    },
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gradient-soft">
-      <Navbar />
-
-      {/* Hero Section */}
+    <div className="min-h-screen bg-gradient-soft overflow-hidden">
+      {/* Enhanced Hero Section */}
       <section className="relative bg-gradient-hero overflow-hidden">
-        <div className="container mx-auto px-4 py-16 md:py-24">
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-primary/5 rounded-full blur-3xl" />
+        </div>
+
+        <div className="container mx-auto px-4 py-8 md:py-24 relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-fade-in">
-              <div className="inline-block px-4 py-2 bg-primary/10 rounded-full">
-                <p className="text-sm font-medium text-primary">Trusted Care With Heart</p>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-                Best Aya & Nursing Services in Howrah
-              </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                Delivering compassionate, professional care for your loved ones with verified & trained staff
-              </p>
-              <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-primary" />
-                  <span>24×7 Support</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-primary" />
-                  <span>Govt. Registered</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-primary" />
-                  <span>Affordable Care</span>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button size="lg" className="bg-gradient-primary text-lg" asChild>
-                  <a href="/contact">Book Aya / Nurse Now</a>
-                </Button>
-                <Button size="lg" variant="outline" className="text-lg" asChild>
-                  <a href="tel:9123810337">
-                    <Phone className="w-5 h-5 mr-2" />
-                    Call For Support
-                  </a>
-                </Button>
-              </div>
-            </div>
-            <div className="relative animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <div className="relative rounded-3xl overflow-hidden shadow-elevated">
-                <img
-                  src={heroImage}
-                  alt="Professional caregiver providing compassionate elderly care at home in Howrah"
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Badges */}
-      <section className="bg-background py-8 border-y border-border">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <TrustBadge icon={Shield} text="Govt. Registered" />
-            <TrustBadge icon={UserCheck} text="Verified Staff" />
-            <TrustBadge icon={Clock} text="24×7 Support" />
-            <TrustBadge icon={Star} text="Trusted by Families" />
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-              Our Compassionate Care Services
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Professional healthcare and manpower services tailored to your family's needs
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="space-y-8"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-3 bg-primary/10 rounded-full"
               >
-                <ServiceCard {...service} />
+                <Sparkles className="w-4 h-4 text-primary" />
+                <p className="text-sm font-medium text-primary">
+                  Trusted Care With Heart Since 2010
+                </p>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight"
+              >
+                <span className="text-gradient">Best Aya</span> & Nursing
+                <br />
+                <span className="text-foreground">Services in Howrah</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="text-xl text-muted-foreground leading-relaxed"
+              >
+                Delivering compassionate, professional care for your loved ones
+                with verified & trained staff. Government registered and trusted
+                by 500+ families across West Bengal.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="grid grid-cols-2 gap-4 py-4"
+              >
+                {[
+                  { icon: CheckCircle2, text: "24×7 Emergency Support" },
+                  { icon: CheckCircle2, text: "Govt. Registered Agency" },
+                  { icon: CheckCircle2, text: "Verified & Trained Staff" },
+                  { icon: CheckCircle2, text: "Affordable Care Plans" },
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <item.icon className="w-5 h-5 text-primary flex-shrink-0" />
+                    <span className="text-sm font-medium text-muted-foreground">
+                      {item.text}
+                    </span>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="flex flex-col sm:flex-row gap-4 pt-4"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button
+                    size="lg"
+                    className="bg-gradient-primary text-lg px-8 hover:shadow-xl"
+                    asChild
+                  >
+                    <a href="/contact" className="flex items-center">
+                      <MessageCircle className="w-5 h-5 mr-2" />
+                      Book Aya / Nurse Now
+                      <ArrowRight className="ml-2 w-5 h-5" />
+                    </a>
+                  </Button>
+                </motion.div>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="text-lg border-2"
+                    asChild
+                  >
+                    <a href="tel:9123810337" className="flex items-center">
+                      <Phone className="w-5 h-5 mr-2" />
+                      Call For Support
+                    </a>
+                  </Button>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative"
+            >
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-500">
+                <div className="aspect-square overflow-hidden">
+                  <motion.img
+                    initial={{ scale: 1.1 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1 }}
+                    src={heroImage}
+                    alt="Professional caregiver providing compassionate elderly care at home"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                {/* Image overlay badge */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8 }}
+                  className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg max-w-xs border border-white/20"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <Heart className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">
+                        500+ Happy Families
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        Trusted since 2010
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
+
+              {/* Floating decorative elements */}
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-xl" />
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-primary/5 rounded-full blur-xl" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Enhanced Trust Badges */}
+      <section className="bg-white py-12 border-y border-border">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { icon: Shield, text: "Govt. Registered", count: "263036" },
+              { icon: UserCheck, text: "Verified Staff", count: "100+" },
+              { icon: Clock, text: "24×7 Support", count: "365 Days" },
+              { icon: Star, text: "Trusted by Families", count: "500+" },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+              >
+                <div className="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl shadow-card border border-border hover:shadow-elevated transition-all duration-300 text-center group">
+                  <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 group-hover:from-primary/20 group-hover:to-primary/10 transition-all duration-300 mb-4">
+                    <item.icon className="w-8 h-8 text-primary" />
+                  </div>
+                  <p className="text-sm font-medium text-foreground mb-2">
+                    {item.text}
+                  </p>
+                  <p className="text-2xl font-bold text-primary">
+                    {item.count}
+                  </p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 md:py-24 bg-gradient-hero">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+      {/* Enhanced Services Section */}
+      <section id="services" className="py-20 md:py-28 bg-background relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/10" />
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="text-center mb-16 space-y-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="inline-block px-6 py-2 bg-primary/10 rounded-full"
+            >
+              <p className="text-sm font-medium text-primary">Our Services</p>
+            </motion.div>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+              Compassionate Care Services
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Professional healthcare and manpower services tailored to your
+              family's needs across Howrah & Kolkata
+            </p>
+          </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, index) => (
+              <ServiceCard key={index} {...service} delay={index * 0.1} />
+            ))}
+          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="text-center mt-12"
+          >
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-lg border-2"
+              asChild
+            >
+              <a href="/services" className="flex items-center gap-2">
+                View All Services
+                <ChevronRight className="w-5 h-5" />
+              </a>
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="py-20 md:py-28 bg-gradient-hero relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--primary)/0.03)_0%,transparent_50%)]" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="text-center mb-16 space-y-6"
+          >
+            <div className="inline-flex items-center gap-2 px-6 py-2 bg-primary/10 rounded-full">
+              <Award className="w-4 h-4 text-primary" />
+              <p className="text-sm font-medium text-primary">Why Choose Us</p>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
               Why Families Trust SHIVAYA MPC
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Committed to providing reliable, compassionate care with dignity and respect
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Committed to providing reliable, compassionate care with dignity
+              and respect
             </p>
-          </div>
+          </motion.div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {[
-              {
-                icon: Award,
-                title: "Govt. Registered Agency",
-                description: "Licensed and verified by government authorities for your safety",
-              },
-              {
-                icon: UserCheck,
-                title: "Verified & Trained Staff",
-                description: "Background-checked professionals with proper training certifications",
-              },
-              {
-                icon: DollarSign,
-                title: "Affordable & Transparent",
-                description: "Honest pricing with no hidden charges, quality care within budget",
-              },
-              {
-                icon: Headphones,
-                title: "24×7 Support Available",
-                description: "Round-the-clock assistance for emergency and regular care needs",
-              },
-              {
-                icon: Heart,
-                title: "Trusted by Families",
-                description: "Serving Howrah & Kolkata with care and dedication",
-              },
-              {
-                icon: Clock,
-                title: "Quick Response Time",
-                description: "Fast arrangement of caregivers when you need them most",
-              },
-            ].map((item, index) => (
-              <div
+            {whyChooseUs.map((item, index) => (
+              <motion.div
                 key={index}
-                className="flex gap-4 p-6 rounded-2xl bg-background shadow-card animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="flex gap-4 p-6 rounded-2xl bg-card border border-border shadow-card hover:shadow-elevated transition-all duration-300 group"
               >
                 <div className="flex-shrink-0">
-                  <div className="p-3 rounded-xl bg-light-blue">
+                  <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
                     <item.icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-semibold text-foreground">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.description}
+                  </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+      {/* Enhanced Testimonials Section */}
+      <section className="py-20 md:py-28 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/10" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="text-center mb-16 space-y-6"
+          >
+            <div className="inline-flex items-center gap-2 px-6 py-2 bg-primary/10 rounded-full">
+              <Star className="w-4 h-4 text-primary" />
+              <p className="text-sm font-medium text-primary">Client Stories</p>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
               What Families Say About Us
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Real stories from families who trusted us with their loved ones' care
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Real stories from families who trusted us with their loved ones'
+              care
             </p>
+          </motion.div>
+
+          <div className="relative max-w-6xl mx-auto">
+            {/* Testimonial Navigation */}
+            <div className="flex justify-center gap-2 mb-8">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentTestimonial(index)}
+                  className={cn(
+                    "w-3 h-3 rounded-full transition-all duration-300",
+                    currentTestimonial === index
+                      ? "bg-primary w-8"
+                      : "bg-primary/20 hover:bg-primary/40"
+                  )}
+                />
+              ))}
+            </div>
+
+            {/* Testimonial Cards */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {testimonials.map((testimonial, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{
+                    opacity: currentTestimonial === index ? 1 : 0.7,
+                    scale: currentTestimonial === index ? 1 : 0.95,
+                  }}
+                  transition={{ duration: 0.3 }}
+                  className={cn(
+                    "transition-all duration-300",
+                    currentTestimonial === index ? "lg:col-span-2" : ""
+                  )}
+                >
+                  <TestimonialCard {...testimonial} delay={index * 0.1} />
+                </motion.div>
+              ))}
+            </div>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div
-                key={index}
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+        </div>
+      </section>
+
+      {/* Service Areas Section */}
+      <section className="py-20 bg-gradient-hero">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h3 className="text-3xl font-bold text-foreground mb-4">
+              Service Areas
+            </h3>
+            <p className="text-lg text-muted-foreground">
+              Serving families across Howrah, Kolkata & surrounding regions
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            {[
+              "Howrah",
+              "Kolkata",
+              "Shibpur",
+              "Bally",
+              "Uttarpara",
+              "Serampore",
+              "Khardah",
+              "Barrackpore",
+            ].map((area, index) => (
+              <motion.div
+                key={area}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="flex items-center gap-2 p-4 bg-card rounded-xl border border-border"
               >
-                <TestimonialCard {...testimonial} />
-              </div>
+                <MapPin className="w-4 h-4 text-primary" />
+                <span className="font-medium">{area}</span>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Strip */}
-      <section className="py-12 bg-gradient-primary">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Need Urgent Aya or Nursing Support in Howrah?
-          </h2>
-          <p className="text-white/90 mb-6 text-lg">
-            We're available 24×7 for emergency care and immediate support
-          </p>
-          <Button size="lg" variant="secondary" className="text-lg" asChild>
-            <a href="tel:9123810337">
-              <Phone className="w-5 h-5 mr-2" />
-              Call Now: 9123810337
-            </a>
-          </Button>
+      {/* Enhanced CTA Section */}
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-primary" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.1)_0%,transparent_70%)]" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <h2 className="text-3xl md:text-5xl font-bold text-white">
+                Need Urgent Aya or Nursing Support in Howrah?
+              </h2>
+              <p className="text-xl text-white/90">
+                We're available 24×7 for emergency care and immediate support
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button
+                    size="lg"
+                    className="bg-white text-primary hover:bg-white/90 text-lg px-8 hover:shadow-xl"
+                    asChild
+                  >
+                    <a href="tel:9123810337" className="flex items-center">
+                      <Phone className="w-5 h-5 mr-2" />
+                      Call Now: 9123810337
+                    </a>
+                  </Button>
+                </motion.div>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="text-primary border-white hover:bg-white/10 text-lg hover:shadow-xl"
+                    asChild
+                  >
+                    <a href="/contact" className="flex items-center">
+                      <MessageCircle className="w-5 h-5 mr-2" />
+                      Send WhatsApp Enquiry
+                    </a>
+                  </Button>
+                </motion.div>
+              </div>
+              <p className="text-white/70 text-sm mt-4">
+                Available 24×7 • Emergency Response • Same-day Service
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-foreground text-background py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Heart className="w-8 h-8 text-primary" />
-                <div>
-                  <h3 className="text-xl font-bold">SHIVAYA MPC</h3>
-                  <p className="text-sm text-background/80">Govt. Regd. No.: 263036</p>
-                </div>
-              </div>
-              <p className="text-background/80 text-sm leading-relaxed">
-                SHIVAYA MANPOWER & PLACEMENT CONSULTING SERVICES PVT. LTD. - Providing trusted
-                caregiving and manpower services across Howrah & Kolkata.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm text-background/80">
-                <li>
-                  <a href="/services" className="hover:text-primary transition-colors">
-                    Our Services
-                  </a>
-                </li>
-                <li>
-                  <a href="/contact" className="hover:text-primary transition-colors">
-                    Contact Us
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:9123810337" className="hover:text-primary transition-colors">
-                    Emergency Support
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Contact Information</h4>
-              <div className="space-y-3 text-sm text-background/80">
-                <p>1 Ramkumar Bhattacharya Lane, Shibpur, Howrah - 711103</p>
-                <p>
-                  <a href="tel:9123810337" className="hover:text-primary transition-colors">
-                    9123810337
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href="mailto:mpcspltdshivaya@gmail.com"
-                    className="hover:text-primary transition-colors"
-                  >
-                    mpcspltdshivaya@gmail.com
-                  </a>
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="border-t border-background/20 pt-8 text-center text-sm text-background/80">
-            <p className="mb-2">
-              © 2025 SHIVAYA MANPOWER & PLACEMENT CONSULTING SERVICES PVT. LTD. All Rights
-              Reserved | Govt. Regd. No.: 263036
-            </p>
-            <p className="text-xs">Developed & Maintained by Digital Exposure Online Services</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

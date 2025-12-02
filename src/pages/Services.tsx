@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import {
   Heart,
@@ -12,55 +11,66 @@ import {
   Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
 
 const Services = () => {
   const services = [
     {
       icon: Users,
       title: "Patient Attendants",
-      description: "Professional male & female caregivers for home and hospital patient care",
+      description:
+        "Professional male & female caregivers for home and hospital patient care",
     },
     {
       icon: Baby,
       title: "Trained Ayas for Mother & Baby",
-      description: "Experienced Ayas for newborn care and postnatal mother support at home",
+      description:
+        "Experienced Ayas for newborn care and postnatal mother support at home",
     },
     {
       icon: Stethoscope,
       title: "Qualified Nurses",
-      description: "Certified nurses for home nursing, medical support & post-surgery care",
+      description:
+        "Certified nurses for home nursing, medical support & post-surgery care",
     },
     {
       icon: Clock,
       title: "24×7 Patient Care",
-      description: "Round-the-clock emergency care, bedridden support & critical patient monitoring",
+      description:
+        "Round-the-clock emergency care, bedridden support & critical patient monitoring",
     },
     {
       icon: Heart,
       title: "Elderly Home Care",
-      description: "Compassionate care for seniors with dignity, safety & personalized attention",
+      description:
+        "Compassionate care for seniors with dignity, safety & personalized attention",
     },
     {
       icon: Home,
       title: "Housekeepers & Helpers",
-      description: "Trusted domestic helpers, housekeepers & labour staff for home management",
+      description:
+        "Trusted domestic helpers, housekeepers & labour staff for home management",
     },
     {
       icon: Briefcase,
       title: "Office Manpower",
-      description: "Professional staff for offices, organizations & administrative roles",
+      description:
+        "Professional staff for offices, organizations & administrative roles",
     },
     {
       icon: UserCheck,
       title: "Clinical Support Staff",
-      description: "Hospital and clinic manpower for healthcare facility support services",
+      description:
+        "Hospital and clinic manpower for healthcare facility support services",
     },
   ];
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-soft">
-      <Navbar />
-
       {/* Hero Section */}
       <section className="py-16 md:py-24 bg-gradient-hero">
         <div className="container mx-auto px-4">
@@ -69,7 +79,8 @@ const Services = () => {
               Our Comprehensive Care Services
             </h1>
             <p className="text-xl text-muted-foreground">
-              Professional healthcare and manpower services tailored to your family's needs
+              Professional healthcare and manpower services tailored to your
+              family's needs
             </p>
           </div>
         </div>
@@ -172,27 +183,6 @@ const Services = () => {
           </Button>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-card border-t border-border py-8">
-        <div className="container mx-auto px-4">
-          <div className="text-center space-y-4">
-            <div className="flex items-center justify-center gap-2">
-              <Heart className="w-6 h-6 text-primary" />
-              <span className="font-bold text-foreground">SHIVAYA MPC PVT LTD</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              1 Ramkumar Bhattacharya Lane, Chakra Beriya, Shibpur, Howrah, West Bengal – 711103
-            </p>
-            <p className="text-sm text-muted-foreground">
-              © 2025 SHIVAYA MANPOWER & PLACEMENT CONSULTING SERVICES PVT. LTD. All Rights Reserved | Govt. Regd. No.: 263036
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Developed & Maintained by Digital Exposure Online Services
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
