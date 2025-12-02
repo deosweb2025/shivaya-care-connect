@@ -1,19 +1,14 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ServiceCard } from "@/components/ServiceCard";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { TrustBadge } from "@/components/TrustBadge";
+import { Navbar } from "@/components/Navbar";
 import {
   Heart,
   Users,
   Clock,
   Shield,
   Phone,
-  Mail,
-  MapPin,
   Baby,
   Stethoscope,
   Home,
@@ -26,47 +21,8 @@ import {
   Star,
 } from "lucide-react";
 import heroImage from "@/assets/hero-care.jpg";
-import { useToast } from "@/hooks/use-toast";
 
 const Index = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    mobile: "",
-    service: "",
-    location: "",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const { name, mobile, service, location, message } = formData;
-    
-    if (!name || !mobile || !service) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const whatsappMessage = `Hello, I want to enquire about your services.
-
-*Name:* ${name}
-*Mobile:* ${mobile}
-*Service Required:* ${service}
-*Location:* ${location}
-*Message:* ${message}`;
-
-    const whatsappUrl = `https://wa.me/919123810337?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(whatsappUrl, "_blank");
-    
-    toast({
-      title: "Redirecting to WhatsApp",
-      description: "Opening WhatsApp to send your enquiry...",
-    });
-  };
 
   const services = [
     {
@@ -120,13 +76,13 @@ const Index = () => {
     },
     {
       name: "Priya Das",
-      location: "Hooghly",
+      location: "Howrah",
       text: "When my father was hospitalized, we needed urgent patient care support. SHIVAYA MPC arranged an attendant within hours. Their quick response during our emergency was a blessing.",
       rating: 5,
     },
     {
       name: "Rajesh Kumar",
-      location: "Uttarpara, Hooghly",
+      location: "Howrah",
       text: "The trained Aya they provided for my newborn and wife was excellent. She was knowledgeable, caring, and made the postpartum period so much easier for our family.",
       rating: 5,
     },
@@ -138,39 +94,9 @@ const Index = () => {
     },
   ];
 
-  const phoneNumbers = [
-    "9123810337",
-    "8910543334",
-    "8910485825",
-    "9883650397",
-    "8100134006",
-  ];
-
   return (
     <div className="min-h-screen bg-gradient-soft">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border shadow-soft">
-        <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Heart className="w-8 h-8 text-primary" />
-            <div>
-              <h2 className="text-lg font-bold text-foreground">SHIVAYA MPC</h2>
-              <p className="text-xs text-muted-foreground">Govt. Regd. No.: 263036</p>
-            </div>
-          </div>
-          <div className="hidden md:flex gap-4">
-            <Button asChild variant="outline">
-              <a href="tel:9123810337">
-                <Phone className="w-4 h-4 mr-2" />
-                Call Now
-              </a>
-            </Button>
-            <Button asChild className="bg-gradient-primary">
-              <a href="#contact">Book Service</a>
-            </Button>
-          </div>
-        </nav>
-      </header>
+      <Navbar />
 
       {/* Hero Section */}
       <section className="relative bg-gradient-hero overflow-hidden">
@@ -181,7 +107,7 @@ const Index = () => {
                 <p className="text-sm font-medium text-primary">Trusted Care With Heart</p>
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-                Best Aya & Nursing Services in Howrah & Hooghly
+                Best Aya & Nursing Services in Howrah
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed">
                 Delivering compassionate, professional care for your loved ones with verified & trained staff
@@ -202,7 +128,7 @@ const Index = () => {
               </div>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Button size="lg" className="bg-gradient-primary text-lg" asChild>
-                  <a href="#contact">Book Aya / Nurse Now</a>
+                  <a href="/contact">Book Aya / Nurse Now</a>
                 </Button>
                 <Button size="lg" variant="outline" className="text-lg" asChild>
                   <a href="tel:9123810337">
@@ -298,7 +224,7 @@ const Index = () => {
               {
                 icon: Heart,
                 title: "Trusted by Families",
-                description: "Serving Howrah, Hooghly & Kolkata with care and dedication",
+                description: "Serving Howrah & Kolkata with care and dedication",
               },
               {
                 icon: Clock,
@@ -355,7 +281,7 @@ const Index = () => {
       <section className="py-12 bg-gradient-primary">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Need Urgent Aya or Nursing Support in Howrah or Hooghly?
+            Need Urgent Aya or Nursing Support in Howrah?
           </h2>
           <p className="text-white/90 mb-6 text-lg">
             We're available 24×7 for emergency care and immediate support
@@ -366,203 +292,6 @@ const Index = () => {
               Call Now: 9123810337
             </a>
           </Button>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-              Get In Touch With Us
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Send us your requirements and we'll respond quickly to arrange the best care for your family
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {/* WhatsApp Form */}
-            <div className="bg-card rounded-2xl p-8 shadow-card border border-border">
-              <h3 className="text-2xl font-semibold text-card-foreground mb-6 flex items-center gap-2">
-                <Phone className="w-6 h-6 text-primary" />
-                Send Your Enquiry on WhatsApp
-              </h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-card-foreground mb-2">
-                    Full Name *
-                  </label>
-                  <Input
-                    type="text"
-                    placeholder="Enter your name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    required
-                    className="w-full"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-card-foreground mb-2">
-                    Mobile Number *
-                  </label>
-                  <Input
-                    type="tel"
-                    placeholder="Enter your mobile number"
-                    value={formData.mobile}
-                    onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                    required
-                    className="w-full"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-card-foreground mb-2">
-                    Service Required *
-                  </label>
-                  <Select
-                    value={formData.service}
-                    onValueChange={(value) => setFormData({ ...formData, service: value })}
-                    required
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select service" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Aya">Aya for Mother & Baby Care</SelectItem>
-                      <SelectItem value="Nurse">Home Nurse</SelectItem>
-                      <SelectItem value="Patient Attendant">Patient Attendant</SelectItem>
-                      <SelectItem value="Elderly Care">Elderly Care</SelectItem>
-                      <SelectItem value="Housekeeper">Housekeeper</SelectItem>
-                      <SelectItem value="Labour">Labour Staff</SelectItem>
-                      <SelectItem value="Office Staff">Office Staff</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-card-foreground mb-2">
-                    Location
-                  </label>
-                  <Input
-                    type="text"
-                    placeholder="Your area/city"
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="w-full"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-card-foreground mb-2">
-                    Message
-                  </label>
-                  <Textarea
-                    placeholder="Tell us about your requirements..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full min-h-[100px]"
-                  />
-                </div>
-                <Button type="submit" className="w-full bg-gradient-primary text-lg py-6">
-                  <Phone className="w-5 h-5 mr-2" />
-                  Send Enquiry on WhatsApp
-                </Button>
-              </form>
-            </div>
-
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <div className="bg-card rounded-2xl p-8 shadow-card border border-border">
-                <h3 className="text-2xl font-semibold text-card-foreground mb-6">
-                  Contact Us Directly
-                </h3>
-                <div className="space-y-6">
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="p-2 rounded-lg bg-light-blue">
-                        <Phone className="w-5 h-5 text-primary" />
-                      </div>
-                      <h4 className="font-semibold text-card-foreground">Phone</h4>
-                    </div>
-                    <div className="space-y-2 ml-11">
-                      {phoneNumbers.map((phone) => (
-                        <a
-                          key={phone}
-                          href={`tel:${phone}`}
-                          className="block text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {phone}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="p-2 rounded-lg bg-light-blue">
-                        <Mail className="w-5 h-5 text-primary" />
-                      </div>
-                      <h4 className="font-semibold text-card-foreground">Email</h4>
-                    </div>
-                    <a
-                      href="mailto:mpcspltdshivaya@gmail.com"
-                      className="block text-muted-foreground hover:text-primary transition-colors ml-11"
-                    >
-                      mpcspltdshivaya@gmail.com
-                    </a>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="p-2 rounded-lg bg-light-blue">
-                        <MapPin className="w-5 h-5 text-primary" />
-                      </div>
-                      <h4 className="font-semibold text-card-foreground">Address</h4>
-                    </div>
-                    <p className="text-muted-foreground ml-11 leading-relaxed">
-                      1 Ramkumar Bhattacharya Lane, Chakra Beriya,
-                      <br />
-                      Shibpur, Howrah, West Bengal – 711103
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-primary/5 rounded-2xl p-6 border border-primary/20">
-                <h4 className="font-semibold text-card-foreground mb-3">Office Hours</h4>
-                <p className="text-muted-foreground">
-                  We're available 24×7 for emergency support
-                </p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Office: Mon-Sat, 9:00 AM - 8:00 PM
-                  <br />
-                  Emergency: 24×7 Support Available
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="py-16 bg-gradient-hero">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Visit Our Aya Centre in Shibpur, Howrah
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Located conveniently in Howrah, serving families across West Bengal
-            </p>
-          </div>
-          <div className="rounded-2xl overflow-hidden shadow-elevated max-w-5xl mx-auto">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.0929842166547!2d88.31157097516793!3d22.561789033967246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027745d6a5e5e5%3A0x8f7c8f7c8f7c8f7c!2sShivaya%20MPC%20PVT%20LTD%20Aya%20Centre!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              title="SHIVAYA MPC PVT LTD Aya Centre Location Map"
-            />
-          </div>
         </div>
       </section>
 
@@ -580,19 +309,19 @@ const Index = () => {
               </div>
               <p className="text-background/80 text-sm leading-relaxed">
                 SHIVAYA MANPOWER & PLACEMENT CONSULTING SERVICES PVT. LTD. - Providing trusted
-                caregiving and manpower services across Howrah, Hooghly & Kolkata.
+                caregiving and manpower services across Howrah & Kolkata.
               </p>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm text-background/80">
                 <li>
-                  <a href="#services" className="hover:text-primary transition-colors">
+                  <a href="/services" className="hover:text-primary transition-colors">
                     Our Services
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:text-primary transition-colors">
+                  <a href="/contact" className="hover:text-primary transition-colors">
                     Contact Us
                   </a>
                 </li>
