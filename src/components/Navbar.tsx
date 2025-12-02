@@ -18,20 +18,32 @@ export const Navbar = () => {
     { to: "/contact", label: "Contact" },
   ];
 
+  // Handle scroll shadow effect
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
+  // Disable scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "unset";
     return () => {
       document.body.style.overflow = "unset";
     };
   }, [isOpen]);
+
+  // Scroll to top action
+  const handleHomeClick = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setIsOpen(false);
+  };
 
   return (
     <header
@@ -67,33 +79,36 @@ export const Navbar = () => {
         </div>
       </div>
 
+      {/* Navbar */}
       <nav className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
-          {/* Logo */}
+
+          {/* Brand Logo */}
           <NavLink
             to="/"
+            onClick={handleHomeClick}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity group"
           >
-            <motion.div whileHover={{ rotate: 360, scale: 1.1 }} transition={{ duration: 0.6 }}>
+            <motion.div
+              whileHover={{ rotate: 360, scale: 1.1 }}
+              transition={{ duration: 0.6 }}
+            >
               <img src={logo} alt="Shivaya MPC logo" className="h-14 w-auto" />
             </motion.div>
             <div className="space-y-0.5">
-              <h2 className="text-xl font-bold text-foreground tracking-tight leading-tight">
-                SHIVAYA MPC PVT. LTD.
-              </h2>
-              <p className="text-xs text-muted-foreground tracking-wider font-medium">
-                Aya & Nursing Services
-              </p>
+              <h2 className="text-xl font-bold">SHIVAYA MPC PVT. LTD.</h2>
+              <p className="text-xs text-muted-foreground">Aya & Nursing Services</p>
             </div>
           </NavLink>
 
-          {/* Desktop Nav */}
+          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
-                className="text-foreground hover:text-primary transition-colors font-medium py-2 px-1"
+                onClick={() => link.to === "/" && handleHomeClick()}
+                className="text-foreground hover:text-primary transition-colors font-medium"
                 activeClassName="text-primary"
               >
                 {link.label}
@@ -102,15 +117,8 @@ export const Navbar = () => {
 
             <div className="h-6 w-px bg-border" />
 
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative group"
-            >
-              <Button
-                asChild
-                className="bg-gradient-primary shadow-lg hover:shadow-xl relative"
-              >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button asChild className="bg-gradient-primary shadow-lg hover:shadow-xl">
                 <a href="tel:9123810337" className="flex items-center gap-2 whitespace-nowrap">
                   <Phone className="w-4 h-4" />
                   <span>Emergency Call</span>
@@ -119,10 +127,10 @@ export const Navbar = () => {
             </motion.div>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Toggle Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
-            className="lg:hidden p-3 rounded-xl bg-accent hover:bg-accent/80 transition-colors"
+            className="lg:hidden p-3 rounded-xl bg-accent hover:bg-accent/80"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -130,7 +138,7 @@ export const Navbar = () => {
           </motion.button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Menu */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -145,9 +153,12 @@ export const Navbar = () => {
                   <NavLink
                     key={link.to}
                     to={link.to}
-                    className="block py-4 px-6 text-foreground hover:text-primary hover:bg-accent rounded-xl transition-colors font-medium"
+                    onClick={() => {
+                      if (link.to === "/") handleHomeClick();
+                      setIsOpen(false);
+                    }}
+                    className="block py-4 px-6 hover:text-primary hover:bg-accent rounded-xl font-medium"
                     activeClassName="text-primary bg-accent"
-                    onClick={() => setIsOpen(false)}
                   >
                     {link.label}
                   </NavLink>
