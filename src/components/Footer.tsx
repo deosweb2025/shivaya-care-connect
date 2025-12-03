@@ -301,14 +301,7 @@ const Footer = () => {
               <div className="w-1 h-1 rounded-full bg-white/30" />
               <p className="text-sm text-white/60">
                 Developed & Maintained by{" "}
-                <a
-                  href="https://digitalexposure.online"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-300 hover:text-blue-200 transition-colors font-medium"
-                >
-                  Digital Exposure Online Services
-                </a>
+                <span className="text-primary-foreground">Digital Exposure Online Services</span>
               </p>
             </div>
           </div>
