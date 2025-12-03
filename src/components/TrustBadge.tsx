@@ -8,7 +8,12 @@ interface TrustBadgeProps {
   delay?: number;
 }
 
-export const TrustBadge = ({ icon: Icon, text, description, delay = 0 }: TrustBadgeProps) => {
+export const TrustBadge = ({
+  icon: Icon,
+  text,
+  description,
+  delay = 0,
+}: TrustBadgeProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}

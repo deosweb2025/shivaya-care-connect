@@ -92,13 +92,17 @@ export const Navbar = () => {
               whileHover={{ rotate: 360, scale: 1.1 }}
               transition={{ duration: 0.6 }}
             >
-              <img src={logo} alt="Shivaya MPC logo" className="h-16 w-auto rounded-full object-cover" />
+              <img
+                src={logo}
+                alt="Shivaya MPC logo"
+                className="h-16 w-auto rounded-full object-cover"
+              />
             </motion.div>
             <div className="space-y-0.5">
-              <h2 className="text-xl font-bold text-blue-800">SHIVAYA MPC PVT. LTD.</h2>
-              <p className="text-xs text-blue-600">
-                Aya & Nursing Services
-              </p>
+              <h2 className="text-xl font-bold text-blue-800">
+                SHIVAYA MPC PVT. LTD.
+              </h2>
+              <p className="text-xs text-blue-600">Aya & Nursing Services</p>
             </div>
           </NavLink>
 

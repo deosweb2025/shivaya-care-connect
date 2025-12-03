@@ -10,7 +10,13 @@ interface TestimonialCardProps {
   delay?: number;
 }
 
-export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: TestimonialCardProps) => {
+export const TestimonialCard = ({
+  name,
+  location,
+  text,
+  rating,
+  delay = 0,
+}: TestimonialCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -21,7 +27,7 @@ export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: Tes
       <Card className="p-8 shadow-lg hover:shadow-xl transition-all duration-300 bg-white border-blue-200 h-full group relative overflow-hidden hover:border-blue-300">
         {/* Background decorative quote */}
         <Quote className="absolute -top-6 -right-6 w-32 h-32 text-blue-200/50" />
-        
+
         <div className="relative space-y-6">
           {/* Rating */}
           <div className="flex gap-1">
@@ -36,7 +42,7 @@ export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: Tes
               />
             ))}
           </div>
-          
+
           {/* Testimonial text */}
           <div className="relative">
             <Quote className="absolute -top-2 -left-2 w-6 h-6 text-blue-300/40" />
@@ -44,7 +50,7 @@ export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: Tes
               "{text}"
             </p>
           </div>
-          
+
           {/* Client info */}
           <div className="pt-6 border-t border-blue-200">
             <div className="flex items-center gap-3">

@@ -10,7 +10,59 @@ import {
   ArrowUp,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import logo from "@/assets/logo.jpeg";
+
+// AutoCounter Component (same as in other pages)
+const AutoCounter = ({ end, duration = 2, suffix = "" }) => {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+
+          let startTime = null;
+          const animateCount = (currentTime) => {
+            if (!startTime) startTime = currentTime;
+            const progress = (currentTime - startTime) / (duration * 1000);
+
+            if (progress < 1) {
+              const currentCount = Math.floor(progress * end);
+              setCount(currentCount);
+              requestAnimationFrame(animateCount);
+            } else {
+              setCount(end);
+            }
+          };
+
+          requestAnimationFrame(animateCount);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (countRef.current) {
+      observer.observe(countRef.current);
+    }
+
+    return () => {
+      if (countRef.current) {
+        observer.unobserve(countRef.current);
+      }
+    };
+  }, [end, duration]);
+
+  return (
+    <span ref={countRef} className="inline-block">
+      {count.toLocaleString()}
+      {suffix}
+    </span>
+  );
+};
 
 const Footer = () => {
   const footerLinks = [
@@ -58,10 +110,10 @@ const Footer = () => {
   ];
 
   const stats = [
-    { value: "13000+", label: "Happy Families" },
-    { value: "3000+", label: "Trained Staff" },
-    { value: "24/7", label: "Support" },
-    { value: "13+", label: "Years Experience" },
+    { value: 13000, label: "Happy Families", suffix: "+" },
+    { value: 3000, label: "Trained Staff", suffix: "+" },
+    { value: 24, label: "Support", suffix: "/7" },
+    { value: 13, label: "Years Experience", suffix: "+" },
   ];
 
   return (
@@ -86,7 +138,11 @@ const Footer = () => {
                 className="text-center"
               >
                 <div className="text-3xl md:text-4xl font-bold text-blue-300 mb-2">
-                  {stat.value}
+                  <AutoCounter
+                    end={stat.value}
+                    duration={2.5}
+                    suffix={stat.suffix}
+                  />
                 </div>
                 <div className="text-sm text-white/70">{stat.label}</div>
               </motion.div>
@@ -132,7 +188,7 @@ const Footer = () => {
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-blue-300" />
                 <span className="text-sm text-white/60">
-                  Trusted by 13000+ families
+                  Trusted by <AutoCounter end={13000} suffix="+" /> families
                 </span>
               </div>
             </motion.div>
@@ -301,7 +357,9 @@ const Footer = () => {
               <div className="w-1 h-1 rounded-full bg-white/30" />
               <p className="text-sm text-white/60">
                 Developed & Maintained by{" "}
-                <span className="text-primary-foreground">Digital Exposure Online Services</span>
+                <span className="text-primary-foreground">
+                  Digital Exposure Online Services
+                </span>
               </p>
             </div>
           </div>

@@ -25,8 +25,59 @@ import {
 } from "lucide-react";
 import heroImage from "@/assets/hero-care.jpg";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+
+// AutoCounter Component
+const AutoCounter = ({ end, duration = 2, suffix = "" }) => {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+
+          let startTime = null;
+          const animateCount = (currentTime) => {
+            if (!startTime) startTime = currentTime;
+            const progress = (currentTime - startTime) / (duration * 1000);
+
+            if (progress < 1) {
+              const currentCount = Math.floor(progress * end);
+              setCount(currentCount);
+              requestAnimationFrame(animateCount);
+            } else {
+              setCount(end);
+            }
+          };
+
+          requestAnimationFrame(animateCount);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (countRef.current) {
+      observer.observe(countRef.current);
+    }
+
+    return () => {
+      if (countRef.current) {
+        observer.unobserve(countRef.current);
+      }
+    };
+  }, [end, duration]);
+
+  return (
+    <span ref={countRef} className="inline-block">
+      {count.toLocaleString()}
+      {suffix}
+    </span>
+  );
+};
 
 const Index = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
@@ -311,7 +362,7 @@ const Index = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-900">
-                        13000+ Happy Families
+                        <AutoCounter end={13000} suffix="+" /> Happy Families
                       </p>
                       <p className="text-sm text-gray-600">
                         Trusted since 2010
@@ -334,10 +385,30 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: Shield, text: "Govt. Registered", count: "263036" },
-              { icon: UserCheck, text: "Verified Staff", count: "3000+" },
-              { icon: Clock, text: "24×7 Support", count: "365 Days" },
-              { icon: Star, text: "Trusted by Families", count: "13000+" },
+              {
+                icon: Shield,
+                text: "Govt. Registered",
+                count: 263036,
+                suffix: "",
+              },
+              {
+                icon: UserCheck,
+                text: "Verified Staff",
+                count: 3000,
+                suffix: "+",
+              },
+              {
+                icon: Clock,
+                text: "24×7 Support",
+                count: 365,
+                suffix: " Days",
+              },
+              {
+                icon: Star,
+                text: "Trusted by Families",
+                count: 13000,
+                suffix: "+",
+              },
             ].map((item, index) => (
               <motion.div
                 key={index}
@@ -355,7 +426,11 @@ const Index = () => {
                     {item.text}
                   </p>
                   <p className="text-2xl font-bold text-blue-700">
-                    {item.count}
+                    <AutoCounter
+                      end={item.count}
+                      duration={2.5}
+                      suffix={item.suffix}
+                    />
                   </p>
                 </div>
               </motion.div>

@@ -8,7 +8,10 @@ const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+    console.error(
+      "404 Error: User attempted to access non-existent route:",
+      location.pathname
+    );
   }, [location.pathname]);
 
   return (
@@ -48,7 +51,8 @@ const NotFound = () => {
                 Oops! The page you're looking for isn't here.
               </h2>
               <p className="text-lg text-gray-600">
-                The page might have been moved, deleted, or perhaps you entered the wrong URL.
+                The page might have been moved, deleted, or perhaps you entered
+                the wrong URL.
               </p>
             </motion.div>
 
@@ -59,14 +63,26 @@ const NotFound = () => {
               transition={{ delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 justify-center pt-6"
             >
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-blue-500/30" asChild>
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-blue-500/30"
+                asChild
+              >
                 <a href="/" className="flex items-center gap-2">
                   <Home className="w-5 h-5" />
                   Go Home
                 </a>
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50" asChild>
-                <button onClick={() => window.history.back()} className="flex items-center gap-2">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                asChild
+              >
+                <button
+                  onClick={() => window.history.back()}
+                  className="flex items-center gap-2"
+                >
                   <ArrowLeft className="w-5 h-5" />
                   Go Back
                 </button>
@@ -112,7 +128,11 @@ const NotFound = () => {
               <p className="text-sm text-gray-600 mb-3">
                 Need help finding what you're looking for?
               </p>
-              <Button variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50" asChild>
+              <Button
+                variant="outline"
+                className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                asChild
+              >
                 <a href="/contact" className="flex items-center gap-2">
                   Contact Support
                 </a>

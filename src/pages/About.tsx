@@ -12,14 +12,68 @@ import { TrustBadge } from "@/components/TrustBadge";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Phone } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+
+// AutoCounter Component (reusing from main page)
+const AutoCounter = ({ end, duration = 2, suffix = "" }) => {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+
+          let startTime = null;
+          const animateCount = (currentTime) => {
+            if (!startTime) startTime = currentTime;
+            const progress = (currentTime - startTime) / (duration * 1000);
+
+            if (progress < 1) {
+              const currentCount = Math.floor(progress * end);
+              setCount(currentCount);
+              requestAnimationFrame(animateCount);
+            } else {
+              setCount(end);
+            }
+          };
+
+          requestAnimationFrame(animateCount);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (countRef.current) {
+      observer.observe(countRef.current);
+    }
+
+    return () => {
+      if (countRef.current) {
+        observer.unobserve(countRef.current);
+      }
+    };
+  }, [end, duration]);
+
+  return (
+    <span ref={countRef} className="inline-block">
+      {count.toLocaleString()}
+      {suffix}
+    </span>
+  );
+};
+
+// Import useState if not already imported
+import { useState } from "react";
 
 const About = () => {
   const stats = [
-    { value: "13+", label: "Years Experience" },
-    { value: "13000+", label: "Families Served" },
-    { value: "3000+", label: "Trained Staff" },
-    { value: "24/7", label: "Support Available" },
+    { value: 13, label: "Years Experience", suffix: "+" },
+    { value: 13000, label: "Families Served", suffix: "+" },
+    { value: 3000, label: "Trained Staff", suffix: "+" },
+    { value: 24, label: "Support Available", suffix: "/7" },
   ];
 
   useEffect(() => {
@@ -90,7 +144,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Stats Section with Auto Counter */}
       <section className="py-12 bg-white border-y border-blue-100">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -104,7 +158,11 @@ const About = () => {
                 className="text-center"
               >
                 <div className="text-3xl md:text-4xl font-bold text-blue-700 mb-2">
-                  {stat.value}
+                  <AutoCounter
+                    end={stat.value}
+                    duration={2.5}
+                    suffix={stat.suffix}
+                  />
                 </div>
                 <div className="text-sm text-gray-600">{stat.label}</div>
               </motion.div>

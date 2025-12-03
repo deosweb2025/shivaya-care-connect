@@ -9,7 +9,12 @@ interface ServiceCardProps {
   delay?: number;
 }
 
-export const ServiceCard = ({ icon: Icon, title, description, delay = 0 }: ServiceCardProps) => {
+export const ServiceCard = ({
+  icon: Icon,
+  title,
+  description,
+  delay = 0,
+}: ServiceCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -21,7 +26,7 @@ export const ServiceCard = ({ icon: Icon, title, description, delay = 0 }: Servi
       <Card className="p-6 shadow-lg hover:shadow-xl transition-all duration-300 bg-white border-blue-200 group overflow-hidden relative hover:border-blue-300">
         {/* Background gradient effect */}
         <div className="absolute inset-0 bg-gradient-to-br from-transparent via-blue-100/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        
+
         {/* Icon container with floating effect */}
         <div className="relative mb-6">
           <motion.div
@@ -34,17 +39,15 @@ export const ServiceCard = ({ icon: Icon, title, description, delay = 0 }: Servi
             </div>
           </motion.div>
         </div>
-        
+
         {/* Content */}
         <div className="relative space-y-3">
           <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
             {title}
           </h3>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            {description}
-          </p>
+          <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
         </div>
-        
+
         {/* Hover indicator */}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </Card>
