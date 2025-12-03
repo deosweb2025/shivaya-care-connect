@@ -18,9 +18,9 @@ export const ServiceCard = ({ icon: Icon, title, description, delay = 0 }: Servi
       transition={{ duration: 0.5, delay }}
       whileHover={{ y: -8 }}
     >
-      <Card className="p-6 shadow-card hover:shadow-elevated transition-all duration-300 bg-card border-border group overflow-hidden relative">
+      <Card className="p-6 shadow-lg hover:shadow-xl transition-all duration-300 bg-white border-blue-200 group overflow-hidden relative hover:border-blue-300">
         {/* Background gradient effect */}
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-blue-100/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
         {/* Icon container with floating effect */}
         <div className="relative mb-6">
@@ -29,24 +29,24 @@ export const ServiceCard = ({ icon: Icon, title, description, delay = 0 }: Servi
             transition={{ duration: 0.6 }}
             className="inline-block"
           >
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 group-hover:from-primary/20 group-hover:to-primary/10 transition-all duration-300">
-              <Icon className="w-8 h-8 text-primary" />
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 group-hover:from-blue-200 group-hover:to-blue-100 transition-all duration-300 border border-blue-200">
+              <Icon className="w-8 h-8 text-blue-700" />
             </div>
           </motion.div>
         </div>
         
         {/* Content */}
         <div className="relative space-y-3">
-          <h3 className="text-lg font-semibold text-card-foreground group-hover:text-primary transition-colors">
+          <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
             {title}
           </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-sm text-gray-600 leading-relaxed">
             {description}
           </p>
         </div>
         
         {/* Hover indicator */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </Card>
     </motion.div>
   );

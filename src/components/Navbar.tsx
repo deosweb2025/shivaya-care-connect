@@ -3,7 +3,7 @@ import { Phone, Menu, X, MapPin } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.jpeg";
 import { cn } from "@/lib/utils";
 
 export const Navbar = () => {
@@ -50,12 +50,12 @@ export const Navbar = () => {
       className={cn(
         "sticky top-0 z-50 transition-all duration-300 backdrop-blur-md",
         scrolled
-          ? "bg-background/95 border-b border-border shadow-soft"
-          : "bg-background/80"
+          ? "bg-white/95 border-b border-blue-100 shadow-soft"
+          : "bg-white/90"
       )}
     >
       {/* Top Banner */}
-      <div className="bg-gradient-primary text-white">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
         <div className="container mx-auto px-4 py-2">
           <div className="flex flex-col sm:flex-row items-center justify-between text-sm">
             <div className="flex items-center gap-2 mb-2 sm:mb-0">
@@ -64,14 +64,14 @@ export const Navbar = () => {
             </div>
             <div className="flex items-center gap-4">
               <a
-                href="tel:9123810337"
-                className="hover:text-white/80 transition-colors font-medium"
+                href="tel:8910543334"
+                className="hover:text-blue-100 transition-colors font-medium"
               >
                 <Phone className="w-4 h-4 inline mr-1" />
-                9123810337
+                8910543334
               </a>
-              <div className="hidden sm:block h-4 w-px bg-white/30" />
-              <span className="hidden sm:inline text-white/80">
+              <div className="hidden sm:block h-4 w-px bg-white/40" />
+              <span className="hidden sm:inline text-white/90">
                 Govt. Regd. No.: 263036
               </span>
             </div>
@@ -82,7 +82,6 @@ export const Navbar = () => {
       {/* Navbar */}
       <nav className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
-
           {/* Brand Logo */}
           <NavLink
             to="/"
@@ -93,11 +92,13 @@ export const Navbar = () => {
               whileHover={{ rotate: 360, scale: 1.1 }}
               transition={{ duration: 0.6 }}
             >
-              <img src={logo} alt="Shivaya MPC logo" className="h-14 w-auto" />
+              <img src={logo} alt="Shivaya MPC logo" className="h-16 w-auto rounded-full object-cover" />
             </motion.div>
             <div className="space-y-0.5">
-              <h2 className="text-xl font-bold">SHIVAYA MPC PVT. LTD.</h2>
-              <p className="text-xs text-muted-foreground">Aya & Nursing Services</p>
+              <h2 className="text-xl font-bold text-blue-800">SHIVAYA MPC PVT. LTD.</h2>
+              <p className="text-xs text-blue-600">
+                Aya & Nursing Services
+              </p>
             </div>
           </NavLink>
 
@@ -108,18 +109,24 @@ export const Navbar = () => {
                 key={link.to}
                 to={link.to}
                 onClick={() => link.to === "/" && handleHomeClick()}
-                className="text-foreground hover:text-primary transition-colors font-medium"
-                activeClassName="text-primary"
+                className="text-gray-700 hover:text-blue-600 transition-colors font-medium hover:scale-105"
+                activeClassName="text-blue-600 font-semibold"
               >
                 {link.label}
               </NavLink>
             ))}
 
-            <div className="h-6 w-px bg-border" />
+            <div className="h-6 w-px bg-blue-200" />
 
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button asChild className="bg-gradient-primary shadow-lg hover:shadow-xl">
-                <a href="tel:9123810337" className="flex items-center gap-2 whitespace-nowrap">
+              <Button
+                asChild
+                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/30 hover:from-blue-700 hover:to-blue-800 transition-all"
+              >
+                <a
+                  href="tel:8910543334"
+                  className="flex items-center gap-2 whitespace-nowrap"
+                >
                   <Phone className="w-4 h-4" />
                   <span>Emergency Call</span>
                 </a>
@@ -130,7 +137,7 @@ export const Navbar = () => {
           {/* Mobile Toggle Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
-            className="lg:hidden p-3 rounded-xl bg-accent hover:bg-accent/80"
+            className="lg:hidden p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-700"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -157,8 +164,8 @@ export const Navbar = () => {
                       if (link.to === "/") handleHomeClick();
                       setIsOpen(false);
                     }}
-                    className="block py-4 px-6 hover:text-primary hover:bg-accent rounded-xl font-medium"
-                    activeClassName="text-primary bg-accent"
+                    className="block py-4 px-6 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl font-medium"
+                    activeClassName="text-blue-600 bg-blue-50"
                   >
                     {link.label}
                   </NavLink>

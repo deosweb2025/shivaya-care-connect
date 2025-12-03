@@ -18,9 +18,9 @@ export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: Tes
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
     >
-      <Card className="p-8 shadow-card hover:shadow-elevated transition-all duration-300 bg-card border-border h-full group relative overflow-hidden">
+      <Card className="p-8 shadow-lg hover:shadow-xl transition-all duration-300 bg-white border-blue-200 h-full group relative overflow-hidden hover:border-blue-300">
         {/* Background decorative quote */}
-        <Quote className="absolute -top-6 -right-6 w-32 h-32 text-primary/5" />
+        <Quote className="absolute -top-6 -right-6 w-32 h-32 text-blue-200/50" />
         
         <div className="relative space-y-6">
           {/* Rating */}
@@ -30,8 +30,8 @@ export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: Tes
                 key={i}
                 className={`w-5 h-5 ${
                   i < rating
-                    ? "fill-primary text-primary"
-                    : "fill-muted/20 text-muted/30"
+                    ? "fill-blue-500 text-blue-500"
+                    : "fill-blue-100 text-blue-200"
                 }`}
               />
             ))}
@@ -39,23 +39,23 @@ export const TestimonialCard = ({ name, location, text, rating, delay = 0 }: Tes
           
           {/* Testimonial text */}
           <div className="relative">
-            <Quote className="absolute -top-2 -left-2 w-6 h-6 text-primary/20" />
-            <p className="text-card-foreground italic leading-relaxed pl-4">
+            <Quote className="absolute -top-2 -left-2 w-6 h-6 text-blue-300/40" />
+            <p className="text-gray-800 italic leading-relaxed pl-4">
               "{text}"
             </p>
           </div>
           
           {/* Client info */}
-          <div className="pt-6 border-t border-border">
+          <div className="pt-6 border-t border-blue-200">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-white font-bold text-lg">
+              <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-md">
                 {name.charAt(0)}
               </div>
               <div>
-                <p className="font-semibold text-card-foreground">{name}</p>
+                <p className="font-semibold text-gray-900">{name}</p>
                 <div className="flex items-center gap-2">
-                  <div className="w-1 h-1 bg-primary rounded-full" />
-                  <p className="text-sm text-muted-foreground">{location}</p>
+                  <div className="w-1 h-1 bg-blue-500 rounded-full" />
+                  <p className="text-sm text-gray-600">{location}</p>
                 </div>
               </div>
             </div>

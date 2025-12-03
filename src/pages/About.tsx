@@ -16,9 +16,9 @@ import { useEffect } from "react";
 
 const About = () => {
   const stats = [
-    { value: "10+", label: "Years Experience" },
-    { value: "500+", label: "Families Served" },
-    { value: "100+", label: "Trained Staff" },
+    { value: "13+", label: "Years Experience" },
+    { value: "13000+", label: "Families Served" },
+    { value: "3000+", label: "Trained Staff" },
     { value: "24/7", label: "Support Available" },
   ];
 
@@ -54,12 +54,12 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-soft">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white">
       {/* Enhanced Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-hero overflow-hidden">
+      <section className="relative py-20 md:py-32 bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -69,16 +69,18 @@ const About = () => {
             transition={{ duration: 0.6 }}
             className="max-w-4xl mx-auto text-center space-y-8"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 rounded-full">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <p className="text-sm font-medium text-primary">
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
+              <Sparkles className="w-4 h-4 text-blue-600" />
+              <p className="text-sm font-medium text-blue-700">
                 About SHIVAYA MPC
               </p>
             </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground">
-              <span className="text-gradient">Our Story</span> of Care
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
+              <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                Our Story
+              </span> of Care
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
               Your Trusted Partner in Compassionate Caregiving Since Inception.
               Government registered and serving families across Howrah & Kolkata
               with heart.
@@ -88,7 +90,7 @@ const About = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-white">
+      <section className="py-12 bg-white border-y border-blue-100">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {stats.map((stat, index) => (
@@ -100,10 +102,10 @@ const About = () => {
                 transition={{ delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">
+                <div className="text-3xl md:text-4xl font-bold text-blue-700 mb-2">
                   {stat.value}
                 </div>
-                <div className="text-sm text-muted-foreground">
+                <div className="text-sm text-gray-600">
                   {stat.label}
                 </div>
               </motion.div>
@@ -113,8 +115,8 @@ const About = () => {
       </section>
 
       {/* Company Overview */}
-      <section className="py-20 md:py-28 bg-background relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/20" />
+      <section className="py-20 md:py-28 bg-white relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/20" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto space-y-16">
@@ -125,12 +127,12 @@ const About = () => {
               className="space-y-8"
             >
               <div className="space-y-4">
-                <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
                   Who We Are
                 </h2>
                 <div className="space-y-6">
-                  <p className="text-lg text-muted-foreground leading-relaxed">
-                    <span className="font-semibold text-foreground">
+                  <p className="text-lg text-gray-600 leading-relaxed">
+                    <span className="font-semibold text-gray-900">
                       SHIVAYA MANPOWER & PLACEMENT CONSULTING SERVICES PVT. LTD.
                     </span>{" "}
                     is a Government-registered manpower and caregiving service
@@ -138,7 +140,7 @@ const About = () => {
                     home-care and staffing support across Howrah, Kolkata, and
                     nearby regions.
                   </p>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
+                  <p className="text-lg text-gray-600 leading-relaxed">
                     We understand that caring for your loved ones requires not
                     just skill, but heart. That's why every member of our team
                     is carefully selected, thoroughly trained, and deeply
@@ -154,17 +156,17 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-card border border-border"
+                className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-8 shadow-lg border border-blue-200"
               >
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-2xl bg-primary/10">
-                    <Heart className="w-8 h-8 text-primary" />
+                  <div className="p-3 rounded-2xl bg-blue-100 border border-blue-200">
+                    <Heart className="w-8 h-8 text-blue-700" />
                   </div>
                   <div className="space-y-3">
-                    <h3 className="text-2xl font-bold text-card-foreground">
+                    <h3 className="text-2xl font-bold text-gray-900">
                       Our Mission
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed">
                       To provide reliable, affordable, and compassionate
                       caregiving services that bring peace of mind to families.
                       We believe every individual deserves to be cared for with
@@ -183,10 +185,10 @@ const About = () => {
               className="space-y-8"
             >
               <div className="text-center space-y-4">
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
                   Our Core Values
                 </h2>
-                <p className="text-lg text-muted-foreground">
+                <p className="text-lg text-gray-600">
                   The principles that guide everything we do
                 </p>
               </div>
@@ -199,18 +201,18 @@ const About = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="flex gap-4 p-6 rounded-2xl bg-gradient-to-br from-white to-gray-50 border border-border shadow-card hover:shadow-elevated transition-all duration-300 group"
+                    className="flex gap-4 p-6 rounded-2xl bg-gradient-to-br from-white to-blue-50 border border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300 group hover:border-blue-300"
                   >
                     <div className="flex-shrink-0">
-                      <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-                        <value.icon className="w-6 h-6 text-primary" />
+                      <div className="p-3 rounded-xl bg-blue-100 group-hover:bg-blue-200 transition-colors duration-300 border border-blue-200">
+                        <value.icon className="w-6 h-6 text-blue-700" />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                      <h3 className="font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
                         {value.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-600">
                         {value.description}
                       </p>
                     </div>
@@ -224,7 +226,7 @@ const About = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-primary rounded-3xl p-8 text-white overflow-hidden relative"
+              className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl p-8 text-white overflow-hidden relative shadow-xl"
             >
               <div className="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
               <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
@@ -264,10 +266,10 @@ const About = () => {
               viewport={{ once: true }}
               className="text-center space-y-6"
             >
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground">
+              <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
                 Ready to Experience Compassionate Care?
               </h3>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Contact us today to discuss your care needs. We're here to help
                 24/7.
               </p>
@@ -278,7 +280,7 @@ const About = () => {
                 >
                   <Button
                     size="lg"
-                    className="bg-gradient-primary text-lg px-8"
+                    className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg px-8 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-blue-500/30"
                   >
                     <a href="/contact" className="flex items-center">
                       Get In Touch
@@ -290,8 +292,8 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Button size="lg" variant="outline" className="text-lg">
-                    <a href="tel:9123810337">Call: 9123810337</a>
+                  <Button size="lg" variant="outline" className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50">
+                    <a href="tel:8910543334">Call: 8910543334</a>
                   </Button>
                 </motion.div>
               </div>

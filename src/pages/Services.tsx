@@ -70,15 +70,15 @@ const Services = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-soft">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white">
       {/* Hero Section */}
-      <section className="py-16 md:py-24 bg-gradient-hero">
+      <section className="py-16 md:py-24 bg-gradient-to-br from-white via-blue-50 to-blue-100">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
               Our Comprehensive Care Services
             </h1>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-xl text-gray-600">
               Professional healthcare and manpower services tailored to your
               family's needs
             </p>
@@ -87,7 +87,7 @@ const Services = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service, index) => (
@@ -104,14 +104,14 @@ const Services = () => {
       </section>
 
       {/* Service Details */}
-      <section className="py-16 md:py-24 bg-gradient-hero">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-blue-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="text-center space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
                 What We Offer
               </h2>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg text-gray-600">
                 Comprehensive care solutions for every need
               </p>
             </div>
@@ -151,12 +151,12 @@ const Services = () => {
               ].map((service, index) => (
                 <div
                   key={index}
-                  className="bg-card rounded-2xl p-8 shadow-card border border-border"
+                  className="bg-white rounded-2xl p-8 shadow-lg border border-blue-200 hover:shadow-xl transition-shadow duration-300"
                 >
-                  <h3 className="text-xl font-bold text-card-foreground mb-3">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">
                     {service.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-gray-600 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
@@ -167,7 +167,7 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 bg-gradient-primary">
+      <section className="py-12 bg-gradient-to-r from-blue-600 to-blue-700">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
             Need Care Services? We're Here to Help
@@ -175,10 +175,10 @@ const Services = () => {
           <p className="text-white/90 mb-6 text-lg">
             Available 24×7 for emergency care and immediate support
           </p>
-          <Button size="lg" variant="secondary" className="text-lg" asChild>
-            <a href="tel:9123810337">
+          <Button size="lg" className="text-lg bg-white text-blue-700 hover:bg-white/90 shadow-lg hover:shadow-blue-500/30" asChild>
+            <a href="tel:8910543334">
               <Phone className="w-5 h-5 mr-2" />
-              Call Now: 9123810337
+              Call Now: 8910543334
             </a>
           </Button>
         </div>

@@ -64,7 +64,7 @@ const Contact = () => {
 
 Thank you!`;
 
-      const whatsappUrl = `https://wa.me/919123810337?text=${encodeURIComponent(
+      const whatsappUrl = `https://wa.me/918910543334?text=${encodeURIComponent(
         whatsappMessage
       )}`;
 
@@ -96,8 +96,8 @@ Thank you!`;
   };
 
   const phoneNumbers = [
-    "9123810337",
     "8910543334",
+    "9123810337",
     "8910485825",
     "9883650397",
     "8100134006",
@@ -115,12 +115,12 @@ Thank you!`;
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-soft">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-hero overflow-hidden">
+      <section className="relative py-20 md:py-32 bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -130,14 +130,17 @@ Thank you!`;
             transition={{ duration: 0.6 }}
             className="max-w-4xl mx-auto text-center space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 rounded-full">
-              <MessageCircle className="w-4 h-4 text-primary" />
-              <p className="text-sm font-medium text-primary">Get In Touch</p>
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
+              <MessageCircle className="w-4 h-4 text-blue-600" />
+              <p className="text-sm font-medium text-blue-700">Get In Touch</p>
             </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground">
-              Contact <span className="text-gradient">SHIVAYA MPC</span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
+              Contact{" "}
+              <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                SHIVAYA MPC
+              </span>
             </h1>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-xl text-gray-600">
               Send us your requirements and we'll respond quickly to arrange the
               best care for your family
             </p>
@@ -146,8 +149,8 @@ Thank you!`;
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 md:py-28 bg-background relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/20" />
+      <section className="py-20 md:py-28 bg-white relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/20" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -156,25 +159,25 @@ Thank you!`;
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-elevated border border-border"
+              className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-8 shadow-xl border border-blue-200"
             >
               <div className="space-y-2 mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-green-100">
-                    <MessageCircle className="w-6 h-6 text-green-600" />
+                  <div className="p-3 rounded-xl bg-blue-100 border border-blue-200">
+                    <MessageCircle className="w-6 h-6 text-blue-700" />
                   </div>
-                  <h3 className="text-2xl font-semibold text-card-foreground">
+                  <h3 className="text-2xl font-semibold text-gray-900">
                     Send Your Enquiry
                   </h3>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-600">
                   Fill the form below and we'll contact you on WhatsApp
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-card-foreground">
+                  <label className="block text-sm font-medium text-gray-900">
                     Full Name *
                   </label>
                   <Input
@@ -190,7 +193,7 @@ Thank you!`;
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-card-foreground">
+                  <label className="block text-sm font-medium text-gray-900">
                     Mobile Number *
                   </label>
                   <Input
@@ -206,7 +209,7 @@ Thank you!`;
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-card-foreground">
+                  <label className="block text-sm font-medium text-gray-900">
                     Service Required *
                   </label>
                   <Select
@@ -216,7 +219,7 @@ Thank you!`;
                     }
                     required
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full border-blue-300 focus:ring-blue-500 focus:border-blue-500">
                       <SelectValue placeholder="Select service" />
                     </SelectTrigger>
                     <SelectContent>
@@ -230,7 +233,7 @@ Thank you!`;
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-card-foreground">
+                  <label className="block text-sm font-medium text-gray-900">
                     Location
                   </label>
                   <Input
@@ -245,7 +248,7 @@ Thank you!`;
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-card-foreground">
+                  <label className="block text-sm font-medium text-gray-900">
                     Message
                   </label>
                   <Textarea
@@ -264,7 +267,7 @@ Thank you!`;
                 >
                   <Button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-lg py-6"
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-lg py-6 shadow-lg hover:shadow-blue-500/30"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
@@ -289,23 +292,23 @@ Thank you!`;
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-elevated border border-border"
+                className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-8 shadow-xl border border-blue-200"
               >
-                <h3 className="text-2xl font-semibold text-card-foreground mb-8">
+                <h3 className="text-2xl font-semibold text-gray-900 mb-8">
                   Contact Information
                 </h3>
                 <div className="space-y-8">
                   {/* Phone Numbers */}
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-xl bg-primary/10">
-                        <Phone className="w-6 h-6 text-primary" />
+                      <div className="p-3 rounded-xl bg-blue-100 border border-blue-200">
+                        <Phone className="w-6 h-6 text-blue-700" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-card-foreground">
+                        <h4 className="font-semibold text-gray-900">
                           Phone Numbers
                         </h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-600">
                           Call us for immediate assistance
                         </p>
                       </div>
@@ -316,7 +319,7 @@ Thank you!`;
                           key={number}
                           href={`tel:${number}`}
                           whileHover={{ scale: 1.05 }}
-                          className="block p-3 rounded-lg bg-accent hover:bg-primary/10 text-primary font-medium text-center transition-colors"
+                          className="block p-3 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 font-medium text-center transition-colors border border-blue-200"
                         >
                           {number}
                         </motion.a>
@@ -327,14 +330,14 @@ Thank you!`;
                   {/* Email */}
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-xl bg-primary/10">
-                        <Mail className="w-6 h-6 text-primary" />
+                      <div className="p-3 rounded-xl bg-blue-100 border border-blue-200">
+                        <Mail className="w-6 h-6 text-blue-700" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-card-foreground">
+                        <h4 className="font-semibold text-gray-900">
                           Email
                         </h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-600">
                           Send us your queries via email
                         </p>
                       </div>
@@ -342,7 +345,7 @@ Thank you!`;
                     <motion.a
                       href="mailto:mpcspltdshivaya@gmail.com"
                       whileHover={{ scale: 1.05 }}
-                      className="ml-14 block p-3 rounded-lg bg-accent hover:bg-primary/10 text-primary font-medium transition-colors"
+                      className="ml-14 block p-3 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 font-medium transition-colors border border-blue-200"
                     >
                       mpcspltdshivaya@gmail.com
                     </motion.a>
@@ -351,20 +354,20 @@ Thank you!`;
                   {/* Address */}
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-xl bg-primary/10">
-                        <MapPin className="w-6 h-6 text-primary" />
+                      <div className="p-3 rounded-xl bg-blue-100 border border-blue-200">
+                        <MapPin className="w-6 h-6 text-blue-700" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-card-foreground">
+                        <h4 className="font-semibold text-gray-900">
                           Address
                         </h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-600">
                           Visit our Aya Centre
                         </p>
                       </div>
                     </div>
-                    <div className="ml-14 p-4 rounded-lg bg-accent">
-                      <p className="text-card-foreground">
+                    <div className="ml-14 p-4 rounded-lg bg-blue-100 border border-blue-200">
+                      <p className="text-gray-900">
                         1 Ramkumar Bhattacharya Lane, Chakra Beriya, Shibpur,
                         Howrah, West Bengal – 711103
                       </p>
@@ -379,7 +382,7 @@ Thank you!`;
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="bg-gradient-primary rounded-3xl p-8 text-white relative overflow-hidden"
+                className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl p-8 text-white relative overflow-hidden shadow-xl"
               >
                 <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl" />
                 <div className="relative z-10">
@@ -401,9 +404,9 @@ Thank you!`;
       </section>
 
       {/* Map Section */}
-      <section className="py-20 bg-gradient-hero relative">
+      <section className="py-20 bg-gradient-to-b from-white to-blue-50 relative">
         <div
-          className={`absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ef4444" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')`}
+          className={`absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%233b82f6" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')`}
         />
 
         <div className="container mx-auto px-4 relative z-10">
@@ -413,10 +416,10 @@ Thank you!`;
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Visit Our Aya Centre in Shibpur, Howrah
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-gray-600">
               Come visit us at our office for in-person consultation
             </p>
           </motion.div>
@@ -428,7 +431,7 @@ Thank you!`;
             transition={{ delay: 0.2 }}
             className="max-w-5xl mx-auto"
           >
-            <div className="rounded-3xl overflow-hidden shadow-elevated border border-border">
+            <div className="rounded-3xl overflow-hidden shadow-xl border border-blue-200">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.31943789536!2d88.31026109999999!3d22.581159900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02790b68b68a47%3A0x57f964858de5fa9a!2sSHIVAYA%20MPC%20Pvt%20Ltd%20Aya%20centre!5e1!3m2!1sen!2sin!4v1764670988088!5m2!1sen!2sin"
                 width="100%"
@@ -462,12 +465,12 @@ Thank you!`;
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="text-center p-6 rounded-2xl bg-card border border-border"
+                  className="text-center p-6 rounded-2xl bg-white border border-blue-200 shadow-lg hover:shadow-xl transition-shadow"
                 >
-                  <h4 className="font-semibold text-card-foreground mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-600">
                     {item.description}
                   </p>
                 </motion.div>

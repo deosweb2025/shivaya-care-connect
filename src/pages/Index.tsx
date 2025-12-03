@@ -26,7 +26,6 @@ import {
 import heroImage from "@/assets/hero-care.jpg";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import Footer from "@/components/Footer";
 import { cn } from "@/lib/utils";
 
 const Index = () => {
@@ -166,13 +165,13 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-soft overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white overflow-hidden">
       {/* Enhanced Hero Section */}
-      <section className="relative bg-gradient-hero overflow-hidden">
+      <section className="relative bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
         {/* Background decorative elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
         </div>
 
         <div className="container mx-auto px-4 py-8 md:py-24 relative z-10">
@@ -187,10 +186,10 @@ const Index = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-3 bg-primary/10 rounded-full"
+                className="inline-flex items-center gap-2 px-4 py-3 bg-blue-100 rounded-full border border-blue-200"
               >
-                <Sparkles className="w-4 h-4 text-primary" />
-                <p className="text-sm font-medium text-primary">
+                <Sparkles className="w-4 h-4 text-blue-600" />
+                <p className="text-sm font-medium text-blue-700">
                   Trusted Care With Heart Since 2010
                 </p>
               </motion.div>
@@ -199,22 +198,25 @@ const Index = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight"
+                className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight"
               >
-                <span className="text-gradient">Best Aya</span> & Nursing
+                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                  Best Aya
+                </span>{" "}
+                & Nursing
                 <br />
-                <span className="text-foreground">Services in Howrah</span>
+                <span className="text-gray-900">Services in Howrah</span>
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="text-xl text-muted-foreground leading-relaxed"
+                className="text-xl text-gray-600 leading-relaxed"
               >
                 Delivering compassionate, professional care for your loved ones
                 with verified & trained staff. Government registered and trusted
-                by 500+ families across West Bengal.
+                by 13000+ families across West Bengal.
               </motion.p>
 
               <motion.div
@@ -230,8 +232,8 @@ const Index = () => {
                   { icon: CheckCircle2, text: "Affordable Care Plans" },
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-3">
-                    <item.icon className="w-5 h-5 text-primary flex-shrink-0" />
-                    <span className="text-sm font-medium text-muted-foreground">
+                    <item.icon className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                    <span className="text-sm font-medium text-gray-700">
                       {item.text}
                     </span>
                   </div>
@@ -250,7 +252,7 @@ const Index = () => {
                 >
                   <Button
                     size="lg"
-                    className="bg-gradient-primary text-lg px-8 hover:shadow-xl"
+                    className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg px-8 hover:from-blue-700 hover:to-blue-800 hover:shadow-xl shadow-lg hover:shadow-blue-500/30"
                     asChild
                   >
                     <a href="/contact" className="flex items-center">
@@ -267,10 +269,10 @@ const Index = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="text-lg border-2"
+                    className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
                     asChild
                   >
-                    <a href="tel:9123810337" className="flex items-center">
+                    <a href="tel:8910543334" className="flex items-center">
                       <Phone className="w-5 h-5 mr-2" />
                       Call For Support
                     </a>
@@ -285,7 +287,7 @@ const Index = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-500">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-500 border-4 border-white">
                 <div className="aspect-square overflow-hidden">
                   <motion.img
                     initial={{ scale: 1.1 }}
@@ -301,17 +303,17 @@ const Index = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8 }}
-                  className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg max-w-xs border border-white/20"
+                  className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg max-w-xs border border-blue-200"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <Heart className="w-6 h-6 text-primary" />
+                    <div className="p-2 bg-blue-100 rounded-lg">
+                      <Heart className="w-6 h-6 text-blue-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-foreground">
-                        500+ Happy Families
+                      <p className="font-semibold text-gray-900">
+                        13000+ Happy Families
                       </p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-600">
                         Trusted since 2010
                       </p>
                     </div>
@@ -320,22 +322,22 @@ const Index = () => {
               </div>
 
               {/* Floating decorative elements */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-xl" />
-              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-primary/5 rounded-full blur-xl" />
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-blue-200/30 rounded-full blur-xl" />
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-blue-100/30 rounded-full blur-xl" />
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Enhanced Trust Badges */}
-      <section className="bg-white py-12 border-y border-border">
+      <section className="bg-white py-12 border-y border-blue-100">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { icon: Shield, text: "Govt. Registered", count: "263036" },
-              { icon: UserCheck, text: "Verified Staff", count: "100+" },
+              { icon: UserCheck, text: "Verified Staff", count: "3000+" },
               { icon: Clock, text: "24×7 Support", count: "365 Days" },
-              { icon: Star, text: "Trusted by Families", count: "500+" },
+              { icon: Star, text: "Trusted by Families", count: "13000+" },
             ].map((item, index) => (
               <motion.div
                 key={index}
@@ -345,14 +347,14 @@ const Index = () => {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
               >
-                <div className="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl shadow-card border border-border hover:shadow-elevated transition-all duration-300 text-center group">
-                  <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 group-hover:from-primary/20 group-hover:to-primary/10 transition-all duration-300 mb-4">
-                    <item.icon className="w-8 h-8 text-primary" />
+                <div className="bg-gradient-to-br from-white to-blue-50 p-6 rounded-2xl shadow-lg border border-blue-200 hover:shadow-xl transition-all duration-300 text-center group hover:border-blue-300">
+                  <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 group-hover:from-blue-200 group-hover:to-blue-300 transition-all duration-300 mb-4">
+                    <item.icon className="w-8 h-8 text-blue-700" />
                   </div>
-                  <p className="text-sm font-medium text-foreground mb-2">
+                  <p className="text-sm font-medium text-gray-800 mb-2">
                     {item.text}
                   </p>
-                  <p className="text-2xl font-bold text-primary">
+                  <p className="text-2xl font-bold text-blue-700">
                     {item.count}
                   </p>
                 </div>
@@ -363,8 +365,8 @@ const Index = () => {
       </section>
 
       {/* Enhanced Services Section */}
-      <section id="services" className="py-20 md:py-28 bg-background relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/10" />
+      <section id="services" className="py-20 md:py-28 bg-white relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/30" />
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -376,14 +378,14 @@ const Index = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="inline-block px-6 py-2 bg-primary/10 rounded-full"
+              className="inline-block px-6 py-2 bg-blue-100 rounded-full border border-blue-200"
             >
-              <p className="text-sm font-medium text-primary">Our Services</p>
+              <p className="text-sm font-medium text-blue-700">Our Services</p>
             </motion.div>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Compassionate Care Services
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Professional healthcare and manpower services tailored to your
               family's needs across Howrah & Kolkata
             </p>
@@ -403,7 +405,7 @@ const Index = () => {
             <Button
               size="lg"
               variant="outline"
-              className="text-lg border-2"
+              className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
               asChild
             >
               <a href="/services" className="flex items-center gap-2">
@@ -416,8 +418,8 @@ const Index = () => {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-20 md:py-28 bg-gradient-hero relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--primary)/0.03)_0%,transparent_50%)]" />
+      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-blue-50 relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(217,91%,60%,0.03)_0%,transparent_50%)]" />
 
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
@@ -426,14 +428,14 @@ const Index = () => {
             viewport={{ once: true, amount: 0.3 }}
             className="text-center mb-16 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-2 bg-primary/10 rounded-full">
-              <Award className="w-4 h-4 text-primary" />
-              <p className="text-sm font-medium text-primary">Why Choose Us</p>
+            <div className="inline-flex items-center gap-2 px-6 py-2 bg-blue-100 rounded-full border border-blue-200">
+              <Award className="w-4 h-4 text-blue-600" />
+              <p className="text-sm font-medium text-blue-700">Why Choose Us</p>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               Why Families Trust SHIVAYA MPC
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Committed to providing reliable, compassionate care with dignity
               and respect
             </p>
@@ -448,20 +450,18 @@ const Index = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="flex gap-4 p-6 rounded-2xl bg-card border border-border shadow-card hover:shadow-elevated transition-all duration-300 group"
+                className="flex gap-4 p-6 rounded-2xl bg-white border border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300 group hover:border-blue-300"
               >
                 <div className="flex-shrink-0">
-                  <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-                    <item.icon className="w-6 h-6 text-primary" />
+                  <div className="p-3 rounded-xl bg-blue-100 group-hover:bg-blue-200 transition-colors duration-300">
+                    <item.icon className="w-6 h-6 text-blue-700" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {item.description}
-                  </p>
+                  <p className="text-sm text-gray-600">{item.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -470,8 +470,8 @@ const Index = () => {
       </section>
 
       {/* Enhanced Testimonials Section */}
-      <section className="py-20 md:py-28 bg-background relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/10" />
+      <section className="py-20 md:py-28 bg-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/30" />
 
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
@@ -480,14 +480,16 @@ const Index = () => {
             viewport={{ once: true, amount: 0.3 }}
             className="text-center mb-16 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-2 bg-primary/10 rounded-full">
-              <Star className="w-4 h-4 text-primary" />
-              <p className="text-sm font-medium text-primary">Client Stories</p>
+            <div className="inline-flex items-center gap-2 px-6 py-2 bg-blue-100 rounded-full border border-blue-200">
+              <Star className="w-4 h-4 text-blue-600" />
+              <p className="text-sm font-medium text-blue-700">
+                Client Stories
+              </p>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
               What Families Say About Us
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Real stories from families who trusted us with their loved ones'
               care
             </p>
@@ -503,8 +505,8 @@ const Index = () => {
                   className={cn(
                     "w-3 h-3 rounded-full transition-all duration-300",
                     currentTestimonial === index
-                      ? "bg-primary w-8"
-                      : "bg-primary/20 hover:bg-primary/40"
+                      ? "bg-blue-600 w-8"
+                      : "bg-blue-200 hover:bg-blue-400"
                   )}
                 />
               ))}
@@ -535,7 +537,7 @@ const Index = () => {
       </section>
 
       {/* Service Areas Section */}
-      <section className="py-20 bg-gradient-hero">
+      <section className="py-20 bg-gradient-to-b from-white to-blue-50">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -543,10 +545,10 @@ const Index = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h3 className="text-3xl font-bold text-foreground mb-4">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">
               Service Areas
             </h3>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-gray-600">
               Serving families across Howrah, Kolkata & surrounding regions
             </p>
           </motion.div>
@@ -556,10 +558,16 @@ const Index = () => {
               "Kolkata",
               "Shibpur",
               "Bally",
-              "Uttarpara",
-              "Serampore",
-              "Khardah",
-              "Barrackpore",
+              "Salap",
+              "Kona",
+              "Jagadishpur",
+              "Chamrail",
+              "Dankuni",
+              "Santragachi",
+              "Mouri",
+              "Andul",
+              "B.Garden",
+              "Shalimar",
             ].map((area, index) => (
               <motion.div
                 key={area}
@@ -567,10 +575,10 @@ const Index = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-center gap-2 p-4 bg-card rounded-xl border border-border"
+                className="flex items-center gap-2 p-4 bg-white rounded-xl border border-blue-200 hover:border-blue-300 hover:shadow-md transition-all"
               >
-                <MapPin className="w-4 h-4 text-primary" />
-                <span className="font-medium">{area}</span>
+                <MapPin className="w-4 h-4 text-blue-600" />
+                <span className="font-medium text-gray-800">{area}</span>
               </motion.div>
             ))}
           </div>
@@ -579,8 +587,8 @@ const Index = () => {
 
       {/* Enhanced CTA Section */}
       <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-primary" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.1)_0%,transparent_70%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-800" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(217,91%,60%,0.1)_0%,transparent_70%)]" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -603,12 +611,12 @@ const Index = () => {
                 >
                   <Button
                     size="lg"
-                    className="bg-white text-primary hover:bg-white/90 text-lg px-8 hover:shadow-xl"
+                    className="bg-white text-blue-700 hover:bg-white/90 text-lg px-8 hover:shadow-xl shadow-lg"
                     asChild
                   >
-                    <a href="tel:9123810337" className="flex items-center">
+                    <a href="tel:8910543334" className="flex items-center">
                       <Phone className="w-5 h-5 mr-2" />
-                      Call Now: 9123810337
+                      Call Now: 8910543334
                     </a>
                   </Button>
                 </motion.div>
@@ -619,7 +627,7 @@ const Index = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="text-primary border-white hover:bg-white/10 text-lg hover:shadow-xl"
+                    className="text-blue-700 border-white hover:bg-white/10 text-lg hover:shadow-xl"
                     asChild
                   >
                     <a href="/contact" className="flex items-center">
