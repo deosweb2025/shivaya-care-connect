@@ -70,7 +70,7 @@ const Footer = () => {
     { href: "/about", label: "About Us" },
     { href: "/services", label: "Our Services" },
     { href: "/contact", label: "Contact Us" },
-    { href: "tel:8910543334", label: "Emergency Support" },
+    { href: "tel:9123810337", label: "Emergency Support" },
   ];
 
   const services = [
@@ -88,13 +88,12 @@ const Footer = () => {
       icon: MapPin,
       title: "Address",
       content:
-        "1 Ramkumar Bhattacharya Lane, Chakra Beriya, Shibpur, Howrah, West Bengal – 711103",
+        "5/11, Kasundia Lane, Howrah – 711104 (Near Dalalpukur)",
     },
     {
       icon: Phone,
       title: "Phone",
-      content: "8910543334",
-      link: "tel:8910543334",
+      content: "9123810337 / 8910543334",
     },
     {
       icon: Mail,
@@ -324,13 +323,22 @@ const Footer = () => {
                   Available 24×7 for emergency care and urgent support
                 </p>
               </div>
-              <a
-                href="tel:8910543334"
-                className="group bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap shadow-lg hover:shadow-blue-500/30"
-              >
-                <Phone className="w-5 h-5" />
-                Call Now: 8910543334
-              </a>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="tel:9123810337"
+                  className="group bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold hover:bg-white/90 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shadow-lg hover:shadow-blue-500/30"
+                >
+                  <Phone className="w-5 h-5" />
+                  Call: 9123810337
+                </a>
+                <a
+                  href="tel:8910543334"
+                  className="group bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 whitespace-nowrap shadow-lg hover:shadow-green-500/30"
+                >
+                  <Phone className="w-5 h-5" />
+                  Call: 8910543334
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>

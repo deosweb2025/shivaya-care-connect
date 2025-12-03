@@ -345,18 +345,32 @@ const About = () => {
                     </a>
                   </Button>
                 </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                   >
-                    <a href="tel:8910543334">Call: 8910543334</a>
-                  </Button>
-                </motion.div>
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                    >
+                      <a href="tel:9123810337">Call: 9123810337</a>
+                    </Button>
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="text-lg border-2 border-green-600 text-green-600 hover:bg-green-50"
+                    >
+                      <a href="tel:8910543334">Call: 8910543334</a>
+                    </Button>
+                  </motion.div>
+                </div>
               </div>
             </motion.div>
           </div>

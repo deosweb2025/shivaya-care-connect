@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,8 +16,10 @@ import {
   MapPin,
   MessageCircle,
   Clock,
-  Sparkles,
   Send,
+  ExternalLink,
+  Map,
+  Calendar,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
@@ -114,6 +115,19 @@ Thank you!`;
     "Other",
   ];
 
+  const handleDirections = () => {
+    const mapUrl = "https://maps.app.goo.gl/1QMHkLVkKCgwtks9A";
+    window.open(mapUrl, "_blank");
+  };
+
+  const handleBookAppointment = () => {
+    const message = `Hello, I would like to book an appointment to visit your office.`;
+    const whatsappUrl = `https://wa.me/918910543334?text=${encodeURIComponent(
+      message
+    )}`;
+    window.open(whatsappUrl, "_blank");
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white">
       {/* Hero Section */}
@@ -128,22 +142,56 @@ Thank you!`;
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto text-center space-y-6"
+            className="max-w-4xl mx-auto text-center space-y-8"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200"
+            >
               <MessageCircle className="w-4 h-4 text-blue-600" />
               <p className="text-sm font-medium text-blue-700">Get In Touch</p>
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
-              Contact{" "}
+            </motion.div>
+
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
+              Connect With{" "}
               <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                SHIVAYA MPC PVT. LTD.
+                SHIVAYA MPC
               </span>
             </h1>
-            <p className="text-xl text-gray-600">
-              Send us your requirements and we'll respond quickly to arrange the
-              best care for your family
+
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Reach out for compassionate care solutions. We're here to listen,
+              understand, and arrange the perfect support for your family's
+              needs.
             </p>
+
+            {/* Hero CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center pt-6"
+            >
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg px-8 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-blue-500/30"
+                onClick={handleBookAppointment}
+              >
+                <Calendar className="w-5 h-5 mr-2" />
+                Book Appointment
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                onClick={handleDirections}
+              >
+                <Map className="w-5 h-5 mr-2" />
+                Get Directions
+              </Button>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -319,11 +367,50 @@ Thank you!`;
                           key={number}
                           href={`tel:${number}`}
                           whileHover={{ scale: 1.05 }}
-                          className="block p-3 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 font-medium text-center transition-colors border border-blue-200"
+                          className={`block p-3 rounded-lg font-medium text-center transition-colors border ${
+                            number === "9123810337" || number === "8910543334"
+                              ? "bg-blue-200 hover:bg-blue-300 text-blue-800 border-blue-300"
+                              : "bg-blue-100 hover:bg-blue-200 text-blue-700 border-blue-200"
+                          }`}
                         >
                           {number}
                         </motion.a>
                       ))}
+                    </div>
+                  </div>
+
+                  {/* Call Now Buttons */}
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-xl bg-blue-100 border border-blue-200">
+                        <Phone className="w-6 h-6 text-blue-700" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900">
+                          Emergency Support
+                        </h4>
+                        <p className="text-sm text-gray-600">
+                          Available 24×7 for urgent care
+                        </p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 ml-14">
+                      <motion.a
+                        href="tel:9123810337"
+                        whileHover={{ scale: 1.05 }}
+                        className="block p-4 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold text-center transition-colors shadow-lg hover:shadow-blue-500/30"
+                      >
+                        <Phone className="w-5 h-5 inline mr-2" />
+                        9123810337
+                      </motion.a>
+                      <motion.a
+                        href="tel:8910543334"
+                        whileHover={{ scale: 1.05 }}
+                        className="block p-4 rounded-lg bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold text-center transition-colors shadow-lg hover:shadow-green-500/30"
+                      >
+                        <Phone className="w-5 h-5 inline mr-2" />
+                        8910543334
+                      </motion.a>
                     </div>
                   </div>
 
@@ -364,15 +451,13 @@ Thank you!`;
                     </div>
                     <div className="ml-14 p-4 rounded-lg bg-blue-100 border border-blue-200">
                       <p className="text-gray-900">
-                        1 Ramkumar Bhattacharya Lane, Chakra Beriya, Shibpur,
-                        Howrah, West Bengal – 711103
+                        5/11, Kasundia Lane, Howrah – 711104 (Near Dalalpukur)
                       </p>
                     </div>
                   </div>
                 </div>
               </motion.div>
 
-              {/* Business Hours */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -429,7 +514,7 @@ Thank you!`;
           >
             <div className="rounded-3xl overflow-hidden shadow-xl border border-blue-200">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.31943789536!2d88.31026109999999!3d22.581159900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02790b68b68a47%3A0x57f964858de5fa9a!2sSHIVAYA%20MPC%20Pvt%20Ltd%20Aya%20centre!5e1!3m2!1sen!2sin!4v1764670988088!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7367.933167436161!2d88.3087707!3d22.5803531!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277db612d216d%3A0x5fd13e55a77fc677!2sShiva%20aya%20Centre%20Howrah!5e0!3m2!1sen!2sin!4v1764762390527!5m2!1sen!2sin"
                 width="100%"
                 height="450"
                 style={{ border: 0 }}
@@ -471,6 +556,52 @@ Thank you!`;
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Quick Contact Banner */}
+      <section className="relative py-12 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-800" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(217,91%,60%,0.2)_0%,transparent_70%)]" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="flex flex-col md:flex-row items-center justify-between gap-6"
+            >
+              <div className="text-center md:text-left">
+                <h3 className="text-2xl font-bold text-white mb-2">
+                  Need Immediate Assistance?
+                </h3>
+                <p className="text-white/90">
+                  Don't wait - call us now for urgent care support
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <motion.a
+                  href="tel:9123810337"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold hover:bg-white/90 transition-colors flex items-center gap-2 shadow-lg hover:shadow-blue-500/30 whitespace-nowrap"
+                >
+                  <Phone className="w-5 h-5" />
+                  9123810337
+                </motion.a>
+                <motion.a
+                  href="tel:8910543334"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors flex items-center gap-2 shadow-lg hover:shadow-green-500/30 whitespace-nowrap"
+                >
+                  <Phone className="w-5 h-5" />
+                  8910543334
+                </motion.a>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
     </div>

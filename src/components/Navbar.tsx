@@ -62,19 +62,9 @@ export const Navbar = () => {
               <MapPin className="w-4 h-4" />
               <span>Howrah, Kolkata • 24×7 Emergency Support</span>
             </div>
-            <div className="flex items-center gap-4">
-              <a
-                href="tel:8910543334"
-                className="hover:text-blue-100 transition-colors font-medium"
-              >
-                <Phone className="w-4 h-4 inline mr-1" />
-                8910543334
-              </a>
-              <div className="hidden sm:block h-4 w-px bg-white/40" />
               <span className="hidden sm:inline text-white/90">
                 Govt. Regd. No.: 263036
               </span>
-            </div>
           </div>
         </div>
       </div>
@@ -107,7 +97,7 @@ export const Navbar = () => {
           </NavLink>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
@@ -122,20 +112,43 @@ export const Navbar = () => {
 
             <div className="h-6 w-px bg-blue-200" />
 
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button
-                asChild
-                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/30 hover:from-blue-700 hover:to-blue-800 transition-all"
+            <div className="flex gap-3">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <a
-                  href="tel:8910543334"
-                  className="flex items-center gap-2 whitespace-nowrap"
+                <Button
+                  asChild
+                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/30 hover:from-blue-700 hover:to-blue-800 transition-all"
                 >
-                  <Phone className="w-4 h-4" />
-                  <span>Emergency Call</span>
-                </a>
-              </Button>
-            </motion.div>
+                  <a
+                    href="tel:9123810337"
+                    className="flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Call: 9123810337</span>
+                  </a>
+                </Button>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  asChild
+                  className="bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg hover:shadow-xl hover:shadow-green-500/30 hover:from-green-700 hover:to-green-800 transition-all"
+                >
+                  <a
+                    href="tel:8910543334"
+                    className="flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Call: 8910543334</span>
+                  </a>
+                </Button>
+              </motion.div>
+            </div>
           </div>
 
           {/* Mobile Toggle Button */}
@@ -159,7 +172,7 @@ export const Navbar = () => {
               transition={{ duration: 0.3 }}
               className="lg:hidden overflow-hidden"
             >
-              <div className="pt-6 pb-8 space-y-1">
+              <div className="pt-6 pb-8 space-y-4">
                 {navLinks.map((link) => (
                   <NavLink
                     key={link.to}
@@ -174,6 +187,34 @@ export const Navbar = () => {
                     {link.label}
                   </NavLink>
                 ))}
+
+                <div className="pt-4 space-y-3 px-6">
+                  <Button
+                    asChild
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/30 hover:from-blue-700 hover:to-blue-800 transition-all"
+                  >
+                    <a
+                      href="tel:9123810337"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <Phone className="w-4 h-4" />
+                      <span>Call: 9123810337</span>
+                    </a>
+                  </Button>
+
+                  <Button
+                    asChild
+                    className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg hover:shadow-xl hover:shadow-green-500/30 hover:from-green-700 hover:to-green-800 transition-all"
+                  >
+                    <a
+                      href="tel:8910543334"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <Phone className="w-4 h-4" />
+                      <span>Call: 8910543334</span>
+                    </a>
+                  </Button>
+                </div>
               </div>
             </motion.div>
           )}

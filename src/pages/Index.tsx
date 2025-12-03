@@ -295,17 +295,6 @@ const Index = () => {
                     Now <ArrowRight className="ml-2 w-5 h-5" />
                   </a>
                 </Button>
-
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
-                  asChild
-                >
-                  <a href="tel:8910543334" className="flex items-center">
-                    <Phone className="w-5 h-5 mr-2" /> Call For Support
-                  </a>
-                </Button>
               </motion.div>
             </motion.div>
 
@@ -642,6 +631,16 @@ const Index = () => {
                 <Button
                   size="lg"
                   className="bg-white text-blue-700 hover:bg-white/90 text-lg px-8 hover:shadow-xl"
+                  asChild
+                >
+                  <a href="tel:9123810337" className="flex items-center">
+                    <Phone className="w-5 h-5 mr-2" /> Call Now: 9123810337
+                  </a>
+                </Button>
+
+                <Button
+                  size="lg"
+                  className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 hover:shadow-xl"
                   asChild
                 >
                   <a href="tel:8910543334" className="flex items-center">
