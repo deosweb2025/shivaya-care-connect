@@ -72,13 +72,14 @@ const About = () => {
             <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
               <Sparkles className="w-4 h-4 text-blue-600" />
               <p className="text-sm font-medium text-blue-700">
-                About SHIVAYA MPC
+                About SHIVAYA MPC PVT. LTD.
               </p>
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
               <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
                 Our Story
-              </span> of Care
+              </span>{" "}
+              of Care
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
               Your Trusted Partner in Compassionate Caregiving Since Inception.
@@ -105,9 +106,7 @@ const About = () => {
                 <div className="text-3xl md:text-4xl font-bold text-blue-700 mb-2">
                   {stat.value}
                 </div>
-                <div className="text-sm text-gray-600">
-                  {stat.label}
-                </div>
+                <div className="text-sm text-gray-600">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -292,7 +291,11 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Button size="lg" variant="outline" className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  >
                     <a href="tel:8910543334">Call: 8910543334</a>
                   </Button>
                 </motion.div>

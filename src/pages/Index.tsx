@@ -433,7 +433,7 @@ const Index = () => {
               <p className="text-sm font-medium text-blue-700">Why Choose Us</p>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Why Families Trust SHIVAYA MPC
+              Why Families Trust SHIVAYA MPC PVT. LTD.
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Committed to providing reliable, compassionate care with dignity

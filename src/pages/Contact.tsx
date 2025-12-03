@@ -137,7 +137,7 @@ Thank you!`;
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
               Contact{" "}
               <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                SHIVAYA MPC
+                SHIVAYA MPC PVT. LTD.
               </span>
             </h1>
             <p className="text-xl text-gray-600">
@@ -334,9 +334,7 @@ Thank you!`;
                         <Mail className="w-6 h-6 text-blue-700" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900">
-                          Email
-                        </h4>
+                        <h4 className="font-semibold text-gray-900">Email</h4>
                         <p className="text-sm text-gray-600">
                           Send us your queries via email
                         </p>
@@ -358,9 +356,7 @@ Thank you!`;
                         <MapPin className="w-6 h-6 text-blue-700" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900">
-                          Address
-                        </h4>
+                        <h4 className="font-semibold text-gray-900">Address</h4>
                         <p className="text-sm text-gray-600">
                           Visit our Aya Centre
                         </p>
@@ -470,9 +466,7 @@ Thank you!`;
                   <h4 className="font-semibold text-gray-900 mb-2">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-gray-600">
-                    {item.description}
-                  </p>
+                  <p className="text-sm text-gray-600">{item.description}</p>
                 </motion.div>
               ))}
             </div>
