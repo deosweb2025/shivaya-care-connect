@@ -60,14 +60,10 @@ const AutoCounter = ({ end, duration = 2, suffix = "" }) => {
       { threshold: 0.5 }
     );
 
-    if (countRef.current) {
-      observer.observe(countRef.current);
-    }
+    if (countRef.current) observer.observe(countRef.current);
 
     return () => {
-      if (countRef.current) {
-        observer.unobserve(countRef.current);
-      }
+      if (countRef.current) observer.unobserve(countRef.current);
     };
   }, [end, duration]);
 
@@ -81,7 +77,6 @@ const AutoCounter = ({ end, duration = 2, suffix = "" }) => {
 
 const Index = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
 
   const services = [
     {
@@ -207,11 +202,6 @@ const Index = () => {
   }, [testimonials.length]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
@@ -219,7 +209,6 @@ const Index = () => {
     <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white overflow-hidden">
       {/* Enhanced Hero Section */}
       <section className="relative bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
-        {/* Background decorative elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
           <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
@@ -254,8 +243,7 @@ const Index = () => {
                 <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
                   Best Aya
                 </span>{" "}
-                & Nursing
-                <br />
+                & Nursing <br />
                 <span className="text-gray-900">Services in Howrah</span>
               </motion.h1>
 
@@ -283,7 +271,7 @@ const Index = () => {
                   { icon: CheckCircle2, text: "Affordable Care Plans" },
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-3">
-                    <item.icon className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                    <item.icon className="w-5 h-5 text-blue-600" />
                     <span className="text-sm font-medium text-gray-700">
                       {item.text}
                     </span>
@@ -297,38 +285,27 @@ const Index = () => {
                 transition={{ delay: 0.6 }}
                 className="flex flex-col sm:flex-row gap-4 pt-4"
               >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg px-8 hover:shadow-blue-500/30"
+                  asChild
                 >
-                  <Button
-                    size="lg"
-                    className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg px-8 hover:from-blue-700 hover:to-blue-800 hover:shadow-xl shadow-lg hover:shadow-blue-500/30"
-                    asChild
-                  >
-                    <a href="/contact" className="flex items-center">
-                      <MessageCircle className="w-5 h-5 mr-2" />
-                      Book Aya / Nurse Now
-                      <ArrowRight className="ml-2 w-5 h-5" />
-                    </a>
-                  </Button>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  <a href="/contact" className="flex items-center">
+                    <MessageCircle className="w-5 h-5 mr-2" /> Book Aya / Nurse
+                    Now <ArrowRight className="ml-2 w-5 h-5" />
+                  </a>
+                </Button>
+
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  asChild
                 >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
-                    asChild
-                  >
-                    <a href="tel:8910543334" className="flex items-center">
-                      <Phone className="w-5 h-5 mr-2" />
-                      Call For Support
-                    </a>
-                  </Button>
-                </motion.div>
+                  <a href="tel:8910543334" className="flex items-center">
+                    <Phone className="w-5 h-5 mr-2" /> Call For Support
+                  </a>
+                </Button>
               </motion.div>
             </motion.div>
 
@@ -338,7 +315,7 @@ const Index = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-500 border-4 border-white">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                 <div className="aspect-square overflow-hidden">
                   <motion.img
                     initial={{ scale: 1.1 }}
@@ -349,7 +326,7 @@ const Index = () => {
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   />
                 </div>
-                {/* Image overlay badge */}
+
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -371,26 +348,17 @@ const Index = () => {
                   </div>
                 </motion.div>
               </div>
-
-              {/* Floating decorative elements */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 bg-blue-200/30 rounded-full blur-xl" />
-              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-blue-100/30 rounded-full blur-xl" />
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Enhanced Trust Badges */}
+      {/* Trust Badges Section */}
       <section className="bg-white py-12 border-y border-blue-100">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              {
-                icon: Shield,
-                text: "Govt. Registered",
-                count: 263036,
-                suffix: "",
-              },
+              { icon: Shield, text: "Govt. Registered", raw: "263036" },
               {
                 icon: UserCheck,
                 text: "Verified Staff",
@@ -416,21 +384,24 @@ const Index = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
               >
-                <div className="bg-gradient-to-br from-white to-blue-50 p-6 rounded-2xl shadow-lg border border-blue-200 hover:shadow-xl transition-all duration-300 text-center group hover:border-blue-300">
-                  <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 group-hover:from-blue-200 group-hover:to-blue-300 transition-all duration-300 mb-4">
+                <div className="bg-gradient-to-br from-white to-blue-50 p-6 rounded-2xl shadow-lg border border-blue-200 text-center">
+                  <div className="inline-flex p-4 rounded-2xl bg-blue-100 mb-4">
                     <item.icon className="w-8 h-8 text-blue-700" />
                   </div>
                   <p className="text-sm font-medium text-gray-800 mb-2">
                     {item.text}
                   </p>
                   <p className="text-2xl font-bold text-blue-700">
-                    <AutoCounter
-                      end={item.count}
-                      duration={2.5}
-                      suffix={item.suffix}
-                    />
+                    {item.raw ? (
+                      item.raw
+                    ) : (
+                      <AutoCounter
+                        end={item.count}
+                        duration={2.5}
+                        suffix={item.suffix}
+                      />
+                    )}
                   </p>
                 </div>
               </motion.div>
@@ -439,7 +410,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Enhanced Services Section */}
+      {/* Services */}
       <section id="services" className="py-20 md:py-28 bg-white relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/30" />
         <div className="container mx-auto px-4 relative z-10">
@@ -449,12 +420,7 @@ const Index = () => {
             viewport={{ once: true, amount: 0.3 }}
             className="text-center mb-16 space-y-6"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="inline-block px-6 py-2 bg-blue-100 rounded-full border border-blue-200"
-            >
+            <motion.div className="inline-block px-6 py-2 bg-blue-100 rounded-full border border-blue-200">
               <p className="text-sm font-medium text-blue-700">Our Services</p>
             </motion.div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
@@ -465,11 +431,13 @@ const Index = () => {
               family's needs across Howrah & Kolkata
             </p>
           </motion.div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service, index) => (
               <ServiceCard key={index} {...service} delay={index * 0.1} />
             ))}
           </div>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -484,18 +452,15 @@ const Index = () => {
               asChild
             >
               <a href="/services" className="flex items-center gap-2">
-                View All Services
-                <ChevronRight className="w-5 h-5" />
+                View All Services <ChevronRight className="w-5 h-5" />
               </a>
             </Button>
           </motion.div>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
+      {/* Why Choose Us */}
       <section className="py-20 md:py-28 bg-gradient-to-b from-white to-blue-50 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(217,91%,60%,0.03)_0%,transparent_50%)]" />
-
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -525,17 +490,15 @@ const Index = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="flex gap-4 p-6 rounded-2xl bg-white border border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300 group hover:border-blue-300"
+                className="flex gap-4 p-6 rounded-2xl bg-white border border-blue-200 shadow-lg hover:shadow-xl"
               >
                 <div className="flex-shrink-0">
-                  <div className="p-3 rounded-xl bg-blue-100 group-hover:bg-blue-200 transition-colors duration-300">
+                  <div className="p-3 rounded-xl bg-blue-100">
                     <item.icon className="w-6 h-6 text-blue-700" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
-                    {item.title}
-                  </h3>
+                  <h3 className="font-semibold text-gray-900">{item.title}</h3>
                   <p className="text-sm text-gray-600">{item.description}</p>
                 </div>
               </motion.div>
@@ -544,10 +507,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Enhanced Testimonials Section */}
+      {/* Testimonials */}
       <section className="py-20 md:py-28 bg-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/30" />
-
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -571,7 +532,6 @@ const Index = () => {
           </motion.div>
 
           <div className="relative max-w-6xl mx-auto">
-            {/* Testimonial Navigation */}
             <div className="flex justify-center gap-2 mb-8">
               {testimonials.map((_, index) => (
                 <button
@@ -581,13 +541,12 @@ const Index = () => {
                     "w-3 h-3 rounded-full transition-all duration-300",
                     currentTestimonial === index
                       ? "bg-blue-600 w-8"
-                      : "bg-blue-200 hover:bg-blue-400"
+                      : "bg-blue-200"
                   )}
                 />
               ))}
             </div>
 
-            {/* Testimonial Cards */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {testimonials.map((testimonial, index) => (
                 <motion.div
@@ -611,7 +570,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Service Areas Section */}
+      {/* Service Areas */}
       <section className="py-20 bg-gradient-to-b from-white to-blue-50">
         <div className="container mx-auto px-4">
           <motion.div
@@ -660,11 +619,10 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Enhanced CTA Section */}
+      {/* CTA Section */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-800" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(217,91%,60%,0.1)_0%,transparent_70%)]" />
-
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
@@ -679,39 +637,31 @@ const Index = () => {
               <p className="text-xl text-white/90">
                 We're available 24×7 for emergency care and immediate support
               </p>
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                <Button
+                  size="lg"
+                  className="bg-white text-blue-700 hover:bg-white/90 text-lg px-8 hover:shadow-xl"
+                  asChild
                 >
-                  <Button
-                    size="lg"
-                    className="bg-white text-blue-700 hover:bg-white/90 text-lg px-8 hover:shadow-xl shadow-lg"
-                    asChild
-                  >
-                    <a href="tel:8910543334" className="flex items-center">
-                      <Phone className="w-5 h-5 mr-2" />
-                      Call Now: 8910543334
-                    </a>
-                  </Button>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  <a href="tel:8910543334" className="flex items-center">
+                    <Phone className="w-5 h-5 mr-2" /> Call Now: 8910543334
+                  </a>
+                </Button>
+
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="text-blue-700 border-white hover:bg-white/10 text-lg"
+                  asChild
                 >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-blue-700 border-white hover:bg-white/10 text-lg hover:shadow-xl"
-                    asChild
-                  >
-                    <a href="/contact" className="flex items-center">
-                      <MessageCircle className="w-5 h-5 mr-2" />
-                      Send WhatsApp Enquiry
-                    </a>
-                  </Button>
-                </motion.div>
+                  <a href="/contact" className="flex items-center">
+                    <MessageCircle className="w-5 h-5 mr-2" /> Send WhatsApp
+                    Enquiry
+                  </a>
+                </Button>
               </div>
+
               <p className="text-white/70 text-sm mt-4">
                 Available 24×7 • Emergency Response • Same-day Service
               </p>
