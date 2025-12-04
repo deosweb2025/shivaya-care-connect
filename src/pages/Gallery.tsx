@@ -1,29 +1,48 @@
 import { Navbar } from "@/components/Navbar";
-import { Heart, Camera, Image as ImageIcon, Users, Home, Phone } from "lucide-react";
+import {
+  Heart,
+  Camera,
+  Image as ImageIcon,
+  Users,
+  Home,
+  Phone,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
-import Office1 from "@/assets/Office1.jpeg";
-import Office2 from "@/assets/Office2.jpeg";
-import Office3 from "@/assets/Office3.jpeg";
+import Office from "@/assets/Office1.jpeg";
+import Reception2 from "@/assets/Office2.jpeg";
+import Reception3 from "@/assets/Office3.jpeg";
+import Receptionist1 from "@/assets/Receptionist1.jpeg";
+import Receptionist2 from "@/assets/Receptionist2.jpeg";
 
 const Gallery = () => {
   const officeImages = [
     {
-      src: Office1,
+      src: Office,
       alt: "SHIVAYA MPC Office Interior",
       title: "Office",
     },
     {
-      src: Office2,
+      src: Reception2,
       alt: "SHIVAYA MPC Office Exterior",
-      title: "Office",
+      title: "Reception",
     },
     {
-      src: Office3,
+      src: Reception3,
       alt: "SHIVAYA MPC Office Front View",
-      title: "Office",
-    }
+      title: "Reception",
+    },
+    {
+      src: Receptionist1,
+      alt: "SHIVAYA MPC Office Front View",
+      title: "Receptionist",
+    },
+    {
+      src: Receptionist2,
+      alt: "SHIVAYA MPC Office Front View",
+      title: "Receptionist",
+    },
   ];
 
   const upcomingImages = [
