@@ -69,6 +69,7 @@ const Footer = () => {
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
     { href: "/services", label: "Our Services" },
+    { href: "/gallery", label: "Gallery" },
     { href: "/contact", label: "Contact Us" },
     { href: "tel:9123810337", label: "Emergency Support" },
   ];

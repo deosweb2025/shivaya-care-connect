@@ -130,28 +130,76 @@ const Index = () => {
   ];
 
   const testimonials = [
+    // {
+    //   name: "Sanjay Banerjee",
+    //   location: "Shibpur, Howrah",
+    //   text: "They took care of my elderly mother with such love and respect. The Aya was patient, punctual, and treated her like family. I am truly grateful for their service.",
+    //   rating: 5,
+    // },
+    // {
+    //   name: "Priya Das",
+    //   location: "Howrah",
+    //   text: "When my father was hospitalized, we needed urgent patient care support. SHIVAYA MPC arranged an attendant within hours. Their quick response during our emergency was a blessing.",
+    //   rating: 5,
+    // },
+    // {
+    //   name: "Rajesh Kumar",
+    //   location: "Baksara",
+    //   text: "The trained Aya they provided for my newborn and wife was excellent. She was knowledgeable, caring, and made the postpartum period so much easier for our family.",
+    //   rating: 5,
+    // },
+    // {
+    //   name: "Anita Ghosh",
+    //   location: "Kolkata",
+    //   text: "Reliable, trustworthy, and affordable. The home nursing service for my father's post-surgery care was professional. The nurse was skilled and very caring.",
+    //   rating: 5,
+    // },
     {
-      name: "Sanjay Banerjee",
-      location: "Shibpur, Howrah",
-      text: "They took care of my elderly mother with such love and respect. The Aya was patient, punctual, and treated her like family. I am truly grateful for their service.",
+      name: "Monoranjan Behara",
+      location: "Salkia",
+      text: "Genuinely good service..the manager got me a baby sitter in just one day shift..the aya was very professional yet helpful..recommended the service provider..thank you for your support",
       rating: 5,
     },
     {
-      name: "Priya Das",
-      location: "Howrah",
-      text: "When my father was hospitalized, we needed urgent patient care support. SHIVAYA MPC arranged an attendant within hours. Their quick response during our emergency was a blessing.",
+      name: "Paromita Moitra",
+      location: "Mouri",
+      text: "One of the most reliable centres for domestic help, cook,etc. in Howrah.. Priya di is an excellent co-ordinator and we are quite satisfied with the service overall.",
       rating: 5,
     },
     {
-      name: "Rajesh Kumar",
-      location: "Howrah",
-      text: "The trained Aya they provided for my newborn and wife was excellent. She was knowledgeable, caring, and made the postpartum period so much easier for our family.",
+      name: "Runu Prasad",
+      location: "Jagadishpur",
+      text: "I had a good experience with this center. The person in charge is polite and understanding. The nurses we were provided were neat. Clean. Reliable punctual. Cannot ask for anything more. Highly recommend shiva Aya center 👌 thank you so much …",
       rating: 5,
     },
     {
-      name: "Anita Ghosh",
+      name: "Biva Dalui",
       location: "Kolkata",
-      text: "Reliable, trustworthy, and affordable. The home nursing service for my father's post-surgery care was professional. The nurse was skilled and very caring.",
+      text: "Recently we have taken the service for my new born.baby the service was excellent especially shiva aya center very  caring and motherly. The whole process was hassle free. I would recommend this center for baby sitting.",
+      rating: 5,
+    },
+    {
+      name: "Mitali Khanra",
+      location: "Chamrail",
+      text: "Very responsive and trained nurses and attendants. They have been associated with them for a Long time. They have been associated for attendants. The services are a value for money. Economic and budget friendly and  this centre is highghly recommended  By me.",
+      rating: 5,
+    },
+    {
+      name: "Shyamali Hansda",
+      location: "Ramrajatala",
+      text: "I got quite an appreciable service at this centre for the last 2 years as they are very customer friendly and very swift at addressing problems related to their employees and customers. One more additional benefit they offer is very quick replacement of their workers in times of emergency. So all in all, I would definitely recommend this centre.",
+      rating: 5,
+    },
+    {
+      name: "Nazbul Khan",
+      location: "Santragachi",
+      text: "We needed a reliable lady to take care of my mother round the clock. I am extremely thankful tohelped me during this providing an experienced, caring lady who took care of my mom really well is extremely helpful, transparent, very responsible and do understand the sensitivity and patiient requirements. I highly recommend their service. Thank you Shiva Aya centre.",
+      rating: 5,
+    },
+    {
+      name: "Abhyuday Bhattacharya",
+      location: "Chatterjeehat",
+      text: "We were very lucky to find this aya centre. We are extremely happy and satisfied with their service. I can not thank enough to the male nurse provided by the centre. He was always on time, very professional and polite.  Thank you Rajan. Super helpful people and easy to work with. I would recommend them to anyone who needs nursing and aya services. Thank you again.",
       rating: 5,
     },
   ];
@@ -591,6 +639,14 @@ const Index = () => {
               "Andul",
               "B.Garden",
               "Shalimar",
+              "Salkia",
+              "Kadamtala",
+              "Dasnagar",
+              "Ramrajatala",
+              "Chatterjeehat",
+              "Nabanna",
+              "Carry Road",
+              "Baksara",
             ].map((area, index) => (
               <motion.div
                 key={area}
