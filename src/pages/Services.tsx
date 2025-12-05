@@ -9,9 +9,11 @@ import {
   Briefcase,
   UserCheck,
   Phone,
+  HandPlatter,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import { motion } from "framer-motion";
 
 const Services = () => {
   const services = [
@@ -72,17 +74,34 @@ const Services = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white">
       {/* Hero Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-white via-blue-50 to-blue-100">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Our Comprehensive Care Services
+      <section className="relative py-20 md:py-32 bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center space-y-6"
+          >
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
+              <HandPlatter className="w-4 h-4 text-blue-600" />
+              <p className="text-sm font-medium text-blue-700">Our Services</p>
+            </div>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
+              Our Comprehensive{" "}
+              <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                Care Services
+              </span>
             </h1>
             <p className="text-xl text-gray-600">
               Professional healthcare and manpower services tailored to your
               family's needs
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
