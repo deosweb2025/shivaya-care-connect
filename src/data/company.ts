@@ -7,7 +7,7 @@ export const COMPANY = {
   iso: "ISO 9001 : 2015",
   cin: "U70200WR2026PTC293253",
   gst: "19ABTCS3586L1Z8",
-  regdNo: "263036",
+  regdNo: "293253",
   sinceYear: "2010",
   familiesServed: "13,000+",
   verifiedStaff: "3,000+",
@@ -303,7 +303,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Are your Ayas, Nurses, and Manpower staff background verified?",
-    a: "Yes. Shivaya Manpower & Placement Consultancy Pvt. Ltd. is an ISO 9001:2015 certified and Govt. Registered (Regd. No. 263036, CIN: U70200WR2026PTC293253) organization. Every staff member undergoes mandatory Aadhaar & Voter ID verification, local address verification, and practical care screening before deployment.",
+    a: "Yes. Shivaya Manpower & Placement Consultancy Pvt. Ltd. is an ISO 9001:2015 certified and Govt. Registered (Regd. No. 293253, CIN: U70200WR2026PTC293253) organization. Every staff member undergoes mandatory Aadhaar & Voter ID verification, local address verification, and practical care screening before deployment.",
   },
   {
     q: "What happens if a caregiver takes leave or we want a replacement?",

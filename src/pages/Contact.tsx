@@ -217,6 +217,7 @@ const Contact = () => {
                 <span>{COMPANY.iso} Certified • Govt. Registered Agency</span>
               </div>
               <p className="text-slate-400">
+                Regd. No.: <span className="text-slate-200 font-mono">{COMPANY.regdNo}</span> •
                 CIN: <span className="text-slate-200 font-mono">{COMPANY.cin}</span> •
                 GST: <span className="text-slate-200 font-mono">{COMPANY.gst}</span>
               </p>
