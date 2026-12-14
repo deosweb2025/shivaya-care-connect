@@ -1,225 +1,183 @@
-import { Button } from "@/components/ui/button";
-import { Phone, Menu, X, MapPin } from "lucide-react";
-import { NavLink } from "@/components/NavLink";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
+import { Phone, MessageCircle, Menu, X } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
+import { COMPANY, getWhatsAppUrl } from "@/data/company";
+import { TopTickerBar } from "@/components/TopTickerBar";
 import { cn } from "@/lib/utils";
+
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Our Services" },
+  { to: "/service-areas", label: "Service Areas" },
+  { to: "/about", label: "About Us" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/contact", label: "Contact" },
+];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
-  const navLinks = [
-    { to: "/", label: "Home" },
-    { to: "/about", label: "About" },
-    { to: "/services", label: "Services" },
-    { to: "/gallery", label: "Gallery" },
-    { to: "/contact", label: "Contact" },
-  ];
-
-  // Handle scroll shadow effect
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Disable scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  // Scroll to top action
-  const handleHomeClick = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setIsOpen(false);
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 transition-all duration-300 backdrop-blur-md",
-        scrolled
-          ? "bg-white/95 border-b border-blue-100 shadow-soft"
-          : "bg-white/90"
-      )}
-    >
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
-        <div className="container mx-auto px-4 py-2">
-          <div className="flex flex-col sm:flex-row items-center justify-between text-sm">
-            <div className="flex items-center gap-2 mb-2 sm:mb-0">
-              <MapPin className="w-4 h-4" />
-              <span>Howrah, Kolkata • 24×7 Emergency Support</span>
-            </div>
-              <span className="hidden sm:inline text-white/90">
-                Govt. Regd. No.: 263036
-              </span>
-          </div>
-        </div>
-      </div>
+    <div className="sticky top-0 z-40 w-full overflow-x-clip">
+      <TopTickerBar />
 
-      {/* Navbar */}
-      <nav className="container mx-auto px-4 py-3">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
-          <NavLink
-            to="/"
-            onClick={handleHomeClick}
-            className="flex items-center gap-3 hover:opacity-80 transition-opacity group"
-          >
-            <motion.div
-              whileHover={{ rotate: 360, scale: 1.1 }}
-              transition={{ duration: 0.6 }}
+      <header
+        className={cn(
+          "transition-all duration-200 backdrop-blur-md border-b",
+          scrolled
+            ? "bg-white/95 border-slate-200 shadow-soft"
+            : "bg-white/95 border-slate-100"
+        )}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between py-2.5 gap-2 sm:gap-4">
+            {/* Brand */}
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none"
             >
               <img
                 src={logo}
-                alt="Shivaya MPC logo"
-                className="h-16 w-auto rounded-full object-cover"
+                alt="Shivaya MPC Pvt. Ltd. SMPC Logo"
+                className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full object-cover border border-slate-200 shadow-sm group-hover:border-brand-300 transition-colors"
               />
-            </motion.div>
-            <div className="space-y-0.5">
-              <h2 className="text-xl font-bold text-blue-800">
-                SHIVAYA MPC PVT. LTD.
-              </h2>
-              <p className="text-xs text-blue-600">Aya & Nursing Services</p>
-            </div>
-          </NavLink>
+              <div className="leading-tight min-w-0">
+                <div className="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">
+                  {COMPANY.brandPrefix}{" "}
+                  <span className="text-brand-600">{COMPANY.brandHighlight}</span>
+                </div>
+                <p className="text-[10px] sm:text-xs font-medium text-slate-500 truncate">
+                  ISO 9001:2015 • Govt. Regd. Healthcare Agency
+                </p>
+              </div>
+            </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-4">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                onClick={() => link.to === "/" && handleHomeClick()}
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium hover:scale-105"
-                activeClassName="text-blue-600 font-semibold"
-              >
-                {link.label}
-              </NavLink>
-            ))}
-
-            <div className="h-6 w-px bg-blue-200" />
-
-            <div className="flex gap-3">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button
-                  asChild
-                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/30 hover:from-blue-700 hover:to-blue-800 transition-all"
-                >
-                  <a
-                    href="tel:9123810337"
-                    className="flex items-center gap-2 whitespace-nowrap"
-                  >
-                    <Phone className="w-4 h-4" />
-                    <span>Call: 9123810337</span>
-                  </a>
-                </Button>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button
-                  asChild
-                  className="bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg hover:shadow-xl hover:shadow-green-500/30 hover:from-green-700 hover:to-green-800 transition-all"
-                >
-                  <a
-                    href="tel:8910543334"
-                    className="flex items-center gap-2 whitespace-nowrap"
-                  >
-                    <Phone className="w-4 h-4" />
-                    <span>Call: 8910543334</span>
-                  </a>
-                </Button>
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Mobile Toggle Button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            className="lg:hidden p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-700"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </motion.button>
-        </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="lg:hidden overflow-hidden"
+            {/* Desktop Nav */}
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:flex items-center gap-6"
             >
-              <div className="pt-6 pb-8 space-y-4">
-                {navLinks.map((link) => (
-                  <NavLink
+              {NAV_LINKS.map((link) => {
+                const active = isActive(link.to);
+                return (
+                  <Link
                     key={link.to}
                     to={link.to}
-                    onClick={() => {
-                      if (link.to === "/") handleHomeClick();
-                      setIsOpen(false);
-                    }}
-                    className="block py-4 px-6 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl font-medium"
-                    activeClassName="text-blue-600 bg-blue-50"
+                    className={cn(
+                      "text-sm font-semibold transition-colors whitespace-nowrap py-1 border-b-2",
+                      active
+                        ? "text-brand-600 border-brand-600"
+                        : "text-slate-700 border-transparent hover:text-brand-600"
+                    )}
                   >
                     {link.label}
-                  </NavLink>
-                ))}
+                  </Link>
+                );
+              })}
+            </nav>
 
-                <div className="pt-4 space-y-3 px-6">
-                  <Button
-                    asChild
-                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/30 hover:from-blue-700 hover:to-blue-800 transition-all"
-                  >
-                    <a
-                      href="tel:9123810337"
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <Phone className="w-4 h-4" />
-                      <span>Call: 9123810337</span>
-                    </a>
-                  </Button>
+            {/* Right Action CTAs */}
+            <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+              <a
+                href={`tel:${COMPANY.primaryPhone}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call: {COMPANY.primaryPhoneFormatted}</span>
+              </a>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
 
-                  <Button
-                    asChild
-                    className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg hover:shadow-xl hover:shadow-green-500/30 hover:from-green-700 hover:to-green-800 transition-all"
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              className="lg:hidden shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        {isOpen && (
+          <div className="lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 shadow-lg">
+            <nav className="flex flex-col space-y-1">
+              {NAV_LINKS.map((link) => {
+                const active = isActive(link.to);
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className={cn(
+                      "px-4 py-3 rounded-xl text-sm font-semibold transition-colors",
+                      active
+                        ? "bg-brand-50 text-brand-700"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-brand-600"
+                    )}
                   >
-                    <a
-                      href="tel:8910543334"
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <Phone className="w-4 h-4" />
-                      <span>Call: 8910543334</span>
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-    </header>
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+              <a
+                href={`tel:${COMPANY.primaryPhone}`}
+                className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-brand-600 text-white text-sm font-bold"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call Now</span>
+              </a>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-emerald-600 text-white text-sm font-bold"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+    </div>
   );
 };

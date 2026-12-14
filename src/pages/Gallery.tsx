@@ -1,307 +1,257 @@
-import { Navbar } from "@/components/Navbar";
-import {
-  Heart,
-  Camera,
-  Image as ImageIcon,
-  Users,
-  Home,
-  Phone,
-} from "lucide-react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { useEffect } from "react";
-import Office from "@/assets/Office1.jpeg";
-import Reception2 from "@/assets/Office2.jpeg";
-import Reception3 from "@/assets/Office3.jpeg";
-import Receptionist1 from "@/assets/Receptionist1.jpeg";
-import Receptionist2 from "@/assets/Receptionist2.jpeg";
+import { useState } from "react";
+import { Camera, Phone, MessageCircle, X, MapPin } from "lucide-react";
+import { COMPANY, getWhatsAppUrl } from "@/data/company";
+import office1 from "@/assets/Office1.jpeg";
+import office2 from "@/assets/Office2.jpeg";
+import office3 from "@/assets/Office3.jpeg";
+import receptionist1 from "@/assets/Receptionist1.jpeg";
+import receptionist2 from "@/assets/Receptionist2.jpeg";
+import heroCare from "@/assets/hero-indian-care.jpg";
+import elderlyCare from "@/assets/service-elderly-care.jpg";
+import babyCare from "@/assets/service-baby-care.jpg";
+import patientCare from "@/assets/service-patient-care.jpg";
+import maleAttendant from "@/assets/service-male-attendant.jpg";
+import domesticHelp from "@/assets/service-domestic-help.jpg";
+import manpowerStaff from "@/assets/service-manpower.jpg";
+
+interface GalleryItem {
+  src: string;
+  title: string;
+  category: "Office & Desk" | "Caregiving Services";
+  alt: string;
+}
+
+const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    src: office1,
+    title: "Shivaya MPC Head Office Interior",
+    category: "Office & Desk",
+    alt: "Shivaya MPC Pvt. Ltd. office interior in Shibpur, Howrah",
+  },
+  {
+    src: office2,
+    title: "Shibpur Office Entrance & Frontage",
+    category: "Office & Desk",
+    alt: "Shivaya MPC office exterior view",
+  },
+  {
+    src: office3,
+    title: "Consultation & Verification Counter",
+    category: "Office & Desk",
+    alt: "Shivaya MPC front office desk",
+  },
+  {
+    src: receptionist1,
+    title: "24×7 Care Coordination Desk",
+    category: "Office & Desk",
+    alt: "Shivaya MPC coordinator desk assisting families",
+  },
+  {
+    src: receptionist2,
+    title: "Staff Onboarding & Placement Support",
+    category: "Office & Desk",
+    alt: "Shivaya MPC placement reception team",
+  },
+  {
+    src: heroCare,
+    title: "Elderly Home Care & Warm Companionship",
+    category: "Caregiving Services",
+    alt: "Indian caregiver smiling and holding hands with an elderly Indian grandmother at home",
+  },
+  {
+    src: elderlyCare,
+    title: "Senior Medication & Daily Support",
+    category: "Caregiving Services",
+    alt: "Indian female Aya offering water and daily medicine to senior Indian couple",
+  },
+  {
+    src: babyCare,
+    title: "Newborn Baby & Mother Care (Aya)",
+    category: "Caregiving Services",
+    alt: "Trained Indian female Aya gently holding a newborn baby",
+  },
+  {
+    src: patientCare,
+    title: "Home Nursing & Vitals Monitoring",
+    category: "Caregiving Services",
+    alt: "Qualified Indian nurse checking blood pressure of an elderly Indian patient at home",
+  },
+  {
+    src: maleAttendant,
+    title: "Male Patient Attendant Support",
+    category: "Caregiving Services",
+    alt: "Trained Indian male attendant assisting a senior Indian gentleman indoors",
+  },
+  {
+    src: domesticHelp,
+    title: "Residential Housekeeping & Home Support",
+    category: "Caregiving Services",
+    alt: "Verified Indian female housekeeper tidying an Indian home living room",
+  },
+  {
+    src: manpowerStaff,
+    title: "Office & Clinical Facility Manpower",
+    category: "Caregiving Services",
+    alt: "Trained Indian facility support staff maintaining an office reception",
+  },
+];
 
 const Gallery = () => {
-  const officeImages = [
-    {
-      src: Office,
-      alt: "SHIVAYA MPC Office Interior",
-      title: "Office",
-    },
-    {
-      src: Reception2,
-      alt: "SHIVAYA MPC Office Exterior",
-      title: "Reception",
-    },
-    {
-      src: Reception3,
-      alt: "SHIVAYA MPC Office Front View",
-      title: "Reception",
-    },
-    {
-      src: Receptionist1,
-      alt: "SHIVAYA MPC Office Front View",
-      title: "Receptionist",
-    },
-    {
-      src: Receptionist2,
-      alt: "SHIVAYA MPC Office Front View",
-      title: "Receptionist",
-    },
-  ];
+  const [filter, setFilter] = useState<"All" | "Office & Desk" | "Caregiving Services">("All");
+  const [selected, setSelected] = useState<GalleryItem | null>(null);
 
-  const upcomingImages = [
-    {
-      category: "Our Care Team",
-      description: "Professional caregivers at work",
-      icon: Users,
-    },
-    {
-      category: "Home Care Services",
-      description: "Care in comfortable home settings",
-      icon: Home,
-    },
-    {
-      category: "Training Sessions",
-      description: "Staff development and training",
-      icon: Heart,
-    },
-    {
-      category: "Client Testimonials",
-      description: "Happy families we've served",
-      icon: Heart,
-    },
-  ];
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const visibleItems =
+    filter === "All"
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === filter);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white">
-      {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
-        </div>
+    <main className="min-h-screen bg-[#fcfdfd]">
+      {/* Header */}
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-14 md:py-20 border-b border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider">
+            <Camera className="w-4 h-4" />
+            <span>Office &amp; Care Gallery</span>
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Inside Our{" "}
+            <span className="text-brand-600">Shibpur Office</span> &amp; Care
+            Services
+          </h1>
+          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+            See our permanent consultation desk at Kasundia Lane, Howrah and
+            glimpses of the compassionate home healthcare we provide every day.
+          </p>
 
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto text-center space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
-              <Camera className="w-4 h-4 text-blue-600" />
-              <p className="text-sm font-medium text-blue-700">Our Gallery</p>
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
-              Moments of{" "}
-              <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                Care
-              </span>
-            </h1>
-            <p className="text-xl text-gray-600">
-              A visual journey through our compassionate caregiving services
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Office Gallery Section */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-6xl mx-auto space-y-12"
-          >
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                Our Office
-              </h2>
-              <p className="text-lg text-gray-600">
-                Visit our Aya Centre in Shibpur, Howrah
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {officeImages.map((image, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.2 }}
-                  className="group"
+          {/* Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            {(["All", "Office & Desk", "Caregiving Services"] as const).map(
+              (tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors border ${
+                    filter === tab
+                      ? "bg-brand-600 text-white border-brand-600"
+                      : "bg-white text-slate-700 border-slate-200 hover:border-brand-300"
+                  }`}
                 >
-                  <div className="bg-gradient-to-br from-white to-blue-50 rounded-2xl overflow-hidden shadow-lg border border-blue-200 hover:shadow-xl transition-all duration-300 hover:border-blue-300">
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <motion.img
-                        src={image.src}
-                        alt={image.alt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        whileHover={{ scale: 1.05 }}
-                      />
-                    </div>
-                    <div className="p-6">
-                      <h3 className="font-semibold text-gray-900 mb-2">
-                        {image.title}
-                      </h3>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Call to Action */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center space-y-6"
-            >
-              <p className="text-lg text-gray-600">
-                Want to visit our office? Call us to schedule a visit.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-blue-500/30"
-                  asChild
-                >
-                  <a href="tel:9123810337" className="flex items-center">
-                    <Phone className="w-5 h-5 mr-2" />
-                    Call: 9123810337
-                  </a>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-green-600 text-green-600 hover:bg-green-50"
-                  asChild
-                >
-                  <a href="tel:8910543334" className="flex items-center">
-                    <Phone className="w-5 h-5 mr-2" />
-                    Call: 8910543334
-                  </a>
-                </Button>
-              </div>
-            </motion.div>
-          </motion.div>
+                  {tab}
+                </button>
+              )
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Gallery Coming Soon */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-blue-50 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/20" />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto"
-          >
-            <div className="bg-gradient-to-br from-white to-blue-50 rounded-3xl p-12 shadow-xl border border-blue-200 text-center relative overflow-hidden">
-              {/* Decorative elements */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 bg-blue-200/30 rounded-full blur-2xl" />
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-blue-200/30 rounded-full blur-2xl" />
-
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="inline-block mb-8"
+      {/* Photo Grid */}
+      <section className="py-14 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleItems.map((item) => (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => setSelected(item)}
+                className="group text-left bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-soft hover:shadow-elevated hover:border-brand-200 transition-all"
               >
-                <div className="p-6 rounded-2xl bg-blue-100 border border-blue-200">
-                  <ImageIcon className="w-16 h-16 text-blue-700" />
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
-              </motion.div>
-
-              <div className="space-y-6 relative z-10">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                  Service Gallery Coming Soon
-                </h2>
-                <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                  We're currently preparing a collection of images showcasing
-                  our dedicated team, our care services, and the smiling faces
-                  of satisfied families. Our gallery will give you a glimpse
-                  into the compassionate care we provide.
-                </p>
-
-                {/* Upcoming Sections */}
-                <div className="pt-8 border-t border-blue-200">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                    What to Expect
-                  </h3>
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    {upcomingImages.map((item, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-br from-white to-blue-50 border border-blue-200 hover:border-blue-300 transition-all duration-300 group hover:shadow-md"
-                      >
-                        <div className="p-3 rounded-lg bg-blue-100 group-hover:bg-blue-200 transition-colors duration-300 border border-blue-200">
-                          <item.icon className="w-6 h-6 text-blue-700" />
-                        </div>
-                        <div className="text-left">
-                          <h4 className="font-medium text-gray-900 group-hover:text-blue-700 transition-colors">
-                            {item.category}
-                          </h4>
-                          <p className="text-sm text-gray-600">
-                            {item.description}
-                          </p>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
+                <div className="p-5">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">
+                    {item.category}
+                  </span>
+                  <h2 className="mt-1 text-base font-extrabold text-slate-900">
+                    {item.title}
+                  </h2>
                 </div>
+              </button>
+            ))}
+          </div>
 
-                {/* Countdown or Progress */}
-                <div className="pt-8">
-                  <div className="inline-flex items-center gap-2 px-6 py-3 bg-blue-100 rounded-full border border-blue-200">
-                    <Heart className="w-4 h-4 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-700">
-                      Preparing Our Service Gallery
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-600 mt-3">
-                    Check back soon to see our caregivers in action
-                  </p>
-                </div>
-
-                {/* CTA */}
-                <div className="pt-8">
-                  <p className="text-gray-600 mb-6">
-                    Want to see more of our work? Contact us for a personal
-                    consultation.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button
-                      asChild
-                      className="bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-blue-500/30"
-                    >
-                      <a href="/contact">Request Gallery Access</a>
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
-                      asChild
-                    >
-                      <a href="tel:9123810337">
-                        <Phone className="w-5 h-5 mr-2" />
-                        Call Us
-                      </a>
-                    </Button>
-                  </div>
-                </div>
+          {/* Visit Office CTA */}
+          <div className="mt-14 rounded-3xl bg-slate-50 border border-slate-200 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1.5 text-center md:text-left">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
+                <MapPin className="w-4 h-4" />
+                <span>{COMPANY.address}</span>
               </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Want to Visit Our Office in Shibpur, Howrah?
+              </h3>
+              <p className="text-sm text-slate-600">
+                Walk in or call ahead to review verified caregiver profiles in
+                person.
+              </p>
             </div>
-          </motion.div>
+            <div className="flex flex-wrap justify-center gap-3 shrink-0">
+              <a
+                href={`tel:${COMPANY.primaryPhone}`}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call {COMPANY.primaryPhone}</span>
+              </a>
+              <a
+                href={getWhatsAppUrl("Hello, I would like to schedule a visit to your Shibpur, Howrah office.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Book Visit on WhatsApp</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
-    </div>
+
+      {/* Lightbox Modal */}
+      {selected && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Close preview"
+              className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={selected.src}
+              alt={selected.alt}
+              className="w-full max-h-[75vh] object-contain bg-slate-950"
+            />
+            <div className="p-4 sm:p-5 bg-white">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">
+                {selected.category}
+              </p>
+              <h3 className="text-lg font-extrabold text-slate-900 mt-0.5">
+                {selected.title}
+              </h3>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
   );
 };
 

@@ -1,56 +1,54 @@
-import { LucideIcon } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import type { ServiceDetailData } from "@/data/services";
 
 interface ServiceCardProps {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  delay?: number;
+  service: ServiceDetailData;
 }
 
-export const ServiceCard = ({
-  icon: Icon,
-  title,
-  description,
-  delay = 0,
-}: ServiceCardProps) => {
+export const ServiceCard = ({ service }: ServiceCardProps) => {
+  const Icon = service.icon;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-      whileHover={{ y: -8 }}
-    >
-      <Card className="p-6 shadow-lg hover:shadow-xl transition-all duration-300 bg-white border-blue-200 group overflow-hidden relative hover:border-blue-300">
-        {/* Background gradient effect */}
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-blue-100/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        {/* Icon container with floating effect */}
-        <div className="relative mb-6">
-          <motion.div
-            whileHover={{ rotate: 360 }}
-            transition={{ duration: 0.6 }}
-            className="inline-block"
-          >
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 group-hover:from-blue-200 group-hover:to-blue-100 transition-all duration-300 border border-blue-200">
-              <Icon className="w-8 h-8 text-blue-700" />
-            </div>
-          </motion.div>
+    <article className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-soft hover:shadow-elevated hover:border-brand-200 transition-all duration-300 flex flex-col">
+      <Link to={`/services/${service.slug}`} className="block relative aspect-[4/3] overflow-hidden bg-slate-100">
+        <img
+          src={service.image}
+          alt={service.imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm shadow-sm flex items-center justify-center text-brand-600 border border-slate-100">
+          <Icon className="w-5 h-5" />
         </div>
+      </Link>
 
-        {/* Content */}
-        <div className="relative space-y-3">
-          <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
-            {title}
+      <div className="p-6 flex-1 flex flex-col justify-between">
+        <div>
+          <p className={`text-[11px] font-extrabold uppercase tracking-wider ${service.eyebrowColor}`}>
+            {service.eyebrow}
+          </p>
+          <h3 className="mt-1.5 text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-brand-600 transition-colors">
+            <Link to={`/services/${service.slug}`} className="block">
+              {service.title}
+            </Link>
           </h3>
-          <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
+          <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            {service.description}
+          </p>
         </div>
 
-        {/* Hover indicator */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </Card>
-    </motion.div>
+        <div className="mt-5 pt-4 border-t border-slate-100">
+          <Link
+            to={`/services/${service.slug}`}
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700 transition-colors"
+          >
+            <span>Explore {service.shortTitle}</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 };

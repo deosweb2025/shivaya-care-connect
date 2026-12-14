@@ -1,730 +1,521 @@
-import { Button } from "@/components/ui/button";
-import { ServiceCard } from "@/components/ServiceCard";
-import { TestimonialCard } from "@/components/TestimonialCard";
+import { Link } from "react-router-dom";
 import {
-  Heart,
-  Users,
-  Clock,
-  Shield,
   Phone,
-  Baby,
-  Stethoscope,
-  Home,
-  Briefcase,
-  UserCheck,
-  Award,
-  CheckCircle2,
-  DollarSign,
-  Headphones,
-  Star,
-  ArrowRight,
-  Sparkles,
-  ChevronRight,
-  MapPin,
   MessageCircle,
+  MapPin,
+  ShieldCheck,
+  HeartHandshake,
+  RefreshCw,
+  ArrowRight,
+  Star,
+  Award,
+  Clock,
+  Users,
+  Stethoscope,
+  Baby,
+  UserCheck,
+  Building2,
 } from "lucide-react";
-import heroImage from "@/assets/hero-care.jpg";
-import { motion } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
+import heroCareImg from "@/assets/hero-indian-care.jpg";
+import office2Img from "@/assets/Office2.jpeg";
+import patientCareImg from "@/assets/service-patient-care.jpg";
+import elderlyCareImg from "@/assets/service-elderly-care.jpg";
+import {
+  COMPANY,
+  COVERAGE_HUBS,
+  CLIENT_REVIEWS,
+  getWhatsAppUrl,
+} from "@/data/company";
+import { SERVICES_DATA } from "@/data/services";
+import { ServiceCard } from "@/components/ServiceCard";
+import { PincodeChecker } from "@/components/PincodeChecker";
+import { VerificationTrustSection } from "@/components/VerificationTrustSection";
+import { ShiftSchedules } from "@/components/ShiftSchedules";
+import { FaqSection } from "@/components/FaqSection";
 
-// AutoCounter Component
-const AutoCounter = ({ end, duration = 2, suffix = "" }) => {
-  const [count, setCount] = useState(0);
-  const countRef = useRef(null);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-
-          let startTime = null;
-          const animateCount = (currentTime) => {
-            if (!startTime) startTime = currentTime;
-            const progress = (currentTime - startTime) / (duration * 1000);
-
-            if (progress < 1) {
-              const currentCount = Math.floor(progress * end);
-              setCount(currentCount);
-              requestAnimationFrame(animateCount);
-            } else {
-              setCount(end);
-            }
-          };
-
-          requestAnimationFrame(animateCount);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (countRef.current) observer.observe(countRef.current);
-
-    return () => {
-      if (countRef.current) observer.unobserve(countRef.current);
-    };
-  }, [end, duration]);
-
-  return (
-    <span ref={countRef} className="inline-block">
-      {count.toLocaleString()}
-      {suffix}
-    </span>
-  );
-};
+const LOCAL_PILLARS = [
+  {
+    icon: ShieldCheck,
+    title: "Aya Centre in Howrah & Shibpur",
+    desc: "Headquartered at Kasundia Lane, Shibpur—fast 2 to 8 hour placement across Howrah, Salkia, Santragachi & Bally.",
+  },
+  {
+    icon: Stethoscope,
+    title: "Home Nursing & Patient Care",
+    desc: "Certified nurses and bedside attendants for post-surgery recovery, vitals monitoring, Ryles tube & catheter care.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Elderly Care in Howrah & Kolkata",
+    desc: "Patient, respectful senior citizen companions trained for dementia, mobility support & daily personal hygiene.",
+  },
+  {
+    icon: Baby,
+    title: "Newborn & Mother Care (Japa Aya)",
+    desc: "Gentle, motherly Ayas for baby oil massage, hygienic bathing, feeding burps & postnatal mother recovery.",
+  },
+  {
+    icon: UserCheck,
+    title: "Male Attendants & Ward Boys",
+    desc: "Strong, polite male caregivers for bed-to-wheelchair lifting, male elder bathing & overnight hospital duty.",
+  },
+  {
+    icon: Building2,
+    title: "Housekeepers, Labour & Office Staff",
+    desc: "ISO 9001:2015 compliant domestic helpers, cleaners, labour staff & official manpower with GST invoicing.",
+  },
+];
 
 const Index = () => {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-
-  const services = [
-    {
-      icon: Users,
-      title: "Patient Attendants",
-      description:
-        "Professional male & female caregivers for home and hospital patient care",
-    },
-    {
-      icon: Baby,
-      title: "Trained Ayas for Mother & Baby",
-      description:
-        "Experienced Ayas for newborn care and postnatal mother support at home",
-    },
-    {
-      icon: Stethoscope,
-      title: "Qualified Nurses",
-      description:
-        "Certified nurses for home nursing, medical support & post-surgery care",
-    },
-    {
-      icon: Clock,
-      title: "24×7 Patient Care",
-      description:
-        "Round-the-clock emergency care, bedridden support & critical patient monitoring",
-    },
-    {
-      icon: Heart,
-      title: "Elderly Home Care",
-      description:
-        "Compassionate care for seniors with dignity, safety & personalized attention",
-    },
-    {
-      icon: Home,
-      title: "Housekeepers & Helpers",
-      description:
-        "Trusted domestic helpers, housekeepers & labour staff for home management",
-    },
-    {
-      icon: Briefcase,
-      title: "Office Manpower",
-      description:
-        "Professional staff for offices, organizations & administrative roles",
-    },
-    {
-      icon: UserCheck,
-      title: "Clinical Support Staff",
-      description:
-        "Hospital and clinic manpower for healthcare facility support services",
-    },
-  ];
-
-  const testimonials = [
-    // {
-    //   name: "Sanjay Banerjee",
-    //   location: "Shibpur, Howrah",
-    //   text: "They took care of my elderly mother with such love and respect. The Aya was patient, punctual, and treated her like family. I am truly grateful for their service.",
-    //   rating: 5,
-    // },
-    // {
-    //   name: "Priya Das",
-    //   location: "Howrah",
-    //   text: "When my father was hospitalized, we needed urgent patient care support. SHIVAYA MPC arranged an attendant within hours. Their quick response during our emergency was a blessing.",
-    //   rating: 5,
-    // },
-    // {
-    //   name: "Rajesh Kumar",
-    //   location: "Baksara",
-    //   text: "The trained Aya they provided for my newborn and wife was excellent. She was knowledgeable, caring, and made the postpartum period so much easier for our family.",
-    //   rating: 5,
-    // },
-    // {
-    //   name: "Anita Ghosh",
-    //   location: "Kolkata",
-    //   text: "Reliable, trustworthy, and affordable. The home nursing service for my father's post-surgery care was professional. The nurse was skilled and very caring.",
-    //   rating: 5,
-    // },
-    {
-      name: "Monoranjan Behara",
-      location: "Salkia",
-      text: "Genuinely good service..the manager got me a baby sitter in just one day shift..the aya was very professional yet helpful..recommended the service provider..thank you for your support",
-      rating: 5,
-    },
-    {
-      name: "Paromita Moitra",
-      location: "Mouri",
-      text: "One of the most reliable centres for domestic help, cook,etc. in Howrah.. Priya di is an excellent co-ordinator and we are quite satisfied with the service overall.",
-      rating: 5,
-    },
-    {
-      name: "Runu Prasad",
-      location: "Jagadishpur",
-      text: "I had a good experience with this center. The person in charge is polite and understanding. The nurses we were provided were neat. Clean. Reliable punctual. Cannot ask for anything more. Highly recommend shiva Aya center 👌 thank you so much …",
-      rating: 5,
-    },
-    {
-      name: "Biva Dalui",
-      location: "Kolkata",
-      text: "Recently we have taken the service for my new born.baby the service was excellent especially shiva aya center very  caring and motherly. The whole process was hassle free. I would recommend this center for baby sitting.",
-      rating: 5,
-    },
-    {
-      name: "Mitali Khanra",
-      location: "Chamrail",
-      text: "Very responsive and trained nurses and attendants. They have been associated with them for a Long time. They have been associated for attendants. The services are a value for money. Economic and budget friendly and  this centre is highghly recommended  By me.",
-      rating: 5,
-    },
-    {
-      name: "Shyamali Hansda",
-      location: "Ramrajatala",
-      text: "I got quite an appreciable service at this centre for the last 2 years as they are very customer friendly and very swift at addressing problems related to their employees and customers. One more additional benefit they offer is very quick replacement of their workers in times of emergency. So all in all, I would definitely recommend this centre.",
-      rating: 5,
-    },
-    {
-      name: "Nazbul Khan",
-      location: "Santragachi",
-      text: "We needed a reliable lady to take care of my mother round the clock. I am extremely thankful tohelped me during this providing an experienced, caring lady who took care of my mom really well is extremely helpful, transparent, very responsible and do understand the sensitivity and patiient requirements. I highly recommend their service. Thank you Shiva Aya centre.",
-      rating: 5,
-    },
-    {
-      name: "Abhyuday Bhattacharya",
-      location: "Chatterjeehat",
-      text: "We were very lucky to find this aya centre. We are extremely happy and satisfied with their service. I can not thank enough to the male nurse provided by the centre. He was always on time, very professional and polite.  Thank you Rajan. Super helpful people and easy to work with. I would recommend them to anyone who needs nursing and aya services. Thank you again.",
-      rating: 5,
-    },
-  ];
-
-  const whyChooseUs = [
-    {
-      icon: Award,
-      title: "Govt. Registered Agency",
-      description:
-        "Licensed and verified by government authorities for your safety",
-    },
-    {
-      icon: UserCheck,
-      title: "Verified & Trained Staff",
-      description:
-        "Background-checked professionals with proper training certifications",
-    },
-    {
-      icon: DollarSign,
-      title: "Affordable & Transparent",
-      description:
-        "Honest pricing with no hidden charges, quality care within budget",
-    },
-    {
-      icon: Headphones,
-      title: "24×7 Support Available",
-      description:
-        "Round-the-clock assistance for emergency and regular care needs",
-    },
-    {
-      icon: Heart,
-      title: "Trusted by Families",
-      description:
-        "Serving Howrah & Kolkata with care and dedication since 2010",
-    },
-    {
-      icon: Clock,
-      title: "Quick Response Time",
-      description: "Fast arrangement of caregivers when you need them most",
-    },
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [testimonials.length]);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 to-white overflow-hidden">
-      {/* Enhanced Hero Section */}
-      <section className="relative bg-gradient-to-br from-white via-blue-50 to-blue-100 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-blue-200/20 rounded-full blur-3xl" />
+    <main className="min-h-screen bg-[#fcfdfd]">
+      {/* 1. HERO SPLIT SECTION */}
+      <section className="relative bg-gradient-to-b from-brand-50/70 via-white to-slate-50 border-b border-slate-100 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy & Trust Conversion Stack */}
+            <div className="lg:col-span-7 min-w-0 space-y-6">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold">
+                <Award className="w-3.5 h-3.5 text-brand-600" />
+                <span>
+                  {COMPANY.iso} Certified • Govt. Regd. No. {COMPANY.regdNo} •
+                  Shibpur, Howrah
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                Caring for Your Loved Ones with the{" "}
+                <span className="text-brand-600">Warmth &amp; Respect</span> of
+                Family
+              </h1>
+
+              <p className="text-base sm:text-lg font-bold text-brand-700">
+                #1 Trusted Aya Centre, Home Nursing &amp; Manpower Agency in
+                Howrah, Kolkata &amp; Hooghly
+              </p>
+
+              <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
+                Serving {COMPANY.familiesServed} families since{" "}
+                {COMPANY.sinceYear} with 24×7 Men&apos;s &amp; Women&apos;s
+                Patient Attendants, Trained Ayas, Qualified Nurses,
+                Housekeepers, and Official Manpower.
+              </p>
+
+              {/* 3 Trust Micro-Cards */}
+              <div className="grid sm:grid-cols-3 gap-3 pt-1">
+                <div className="rounded-2xl bg-white p-3.5 border border-slate-200 shadow-soft">
+                  <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>Caregiver Security</span>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    100% Govt. ID &amp; Aadhaar Verified Staff
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-white p-3.5 border border-slate-200 shadow-soft">
+                  <div className="flex items-center gap-2 text-rose-600 font-bold text-xs">
+                    <HeartHandshake className="w-4 h-4 shrink-0" />
+                    <span>Empathetic Matching</span>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Trained, Patient &amp; Gentle Caregivers
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-white p-3.5 border border-slate-200 shadow-soft">
+                  <div className="flex items-center gap-2 text-brand-600 font-bold text-xs">
+                    <RefreshCw className="w-4 h-4 shrink-0" />
+                    <span>Zero Worry</span>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Prompt Replacement Guarantee
+                  </p>
+                </div>
+              </div>
+
+              {/* Dual Primary Conversion CTAs */}
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <a
+                  href={`tel:${COMPANY.primaryPhone}`}
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-base font-extrabold shadow-elevated transition-colors"
+                >
+                  <Phone className="w-5 h-5" />
+                  <span>Call Coordinator: {COMPANY.primaryPhone}</span>
+                </a>
+
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold shadow-card transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              {/* Quick Office Map & Alt Helplines */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 pt-1">
+                <a
+                  href={COMPANY.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline"
+                >
+                  <MapPin className="w-4 h-4 text-brand-600" />
+                  <span>View Shibpur Head Office Map</span>
+                </a>
+                <span className="text-slate-300">•</span>
+                <span>
+                  Alt Helplines:{" "}
+                  <a
+                    href="tel:9123810337"
+                    className="font-bold text-slate-800 hover:text-brand-600"
+                  >
+                    9123810337
+                  </a>{" "}
+                  /{" "}
+                  <a
+                    href="tel:8910485825"
+                    className="font-bold text-slate-800 hover:text-brand-600"
+                  >
+                    8910485825
+                  </a>{" "}
+                  /{" "}
+                  <a
+                    href="tel:9883650397"
+                    className="font-bold text-slate-800 hover:text-brand-600"
+                  >
+                    9883650397
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            {/* Right Photo Card + Attached Official Registration Bar */}
+            <div className="lg:col-span-5 min-w-0">
+              <div className="rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card">
+                <div className="relative aspect-[4/3] sm:aspect-[5/4] overflow-hidden bg-slate-100">
+                  <img
+                    src={heroCareImg}
+                    alt="Trained Indian caregiver holding hands with a happy elderly Indian grandmother at home"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent" />
+                  <div className="absolute bottom-4 inset-x-4 sm:bottom-5 sm:inset-x-5 text-white">
+                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-brand-600/90 text-white mb-2">
+                      REAL MOMENTS OF CARE
+                    </span>
+                    <p className="text-sm sm:text-base font-bold leading-snug">
+                      &ldquo;Compassionate home nursing &amp; Aya support—trusted
+                      by {COMPANY.familiesServed} families across Bengal.&rdquo;
+                    </p>
+                  </div>
+                </div>
+
+                {/* Attached Official Corporate Credentials Bar */}
+                <div className="p-4 sm:p-5 bg-white flex items-center justify-between gap-3 border-t border-slate-100">
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-slate-900 truncate">
+                      {COMPANY.iso} Certified • Govt. Regd. {COMPANY.regdNo}
+                    </p>
+                    <p className="text-[11px] font-mono text-slate-500 truncate mt-0.5">
+                      CIN: {COMPANY.cin} • GST: {COMPANY.gst}
+                    </p>
+                  </div>
+                  <Link
+                    to="/about"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold border border-brand-200 transition-colors"
+                  >
+                    <span>Verify</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="container mx-auto px-4 py-8 md:py-24 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-8"
+      {/* 2. INTERACTIVE PINCODE AVAILABILITY CHECKER */}
+      <PincodeChecker />
+
+      {/* 3. OUR DEDICATED CARE SERVICES (6 PHOTO CARDS) */}
+      <section id="services" className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
+                COMPREHENSIVE HOME HEALTHCARE &amp; MANPOWER
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Our Dedicated Care Services
+              </h2>
+              <p className="mt-3 text-base sm:text-lg text-slate-600">
+                Verified female Ayas, male patient attendants, qualified nurses,
+                housekeepers, and office manpower tailored to your needs.
+              </p>
+            </div>
+
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 text-sm font-extrabold text-brand-600 hover:text-brand-700 shrink-0"
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-3 bg-blue-100 rounded-full border border-blue-200"
-              >
-                <Sparkles className="w-4 h-4 text-blue-600" />
-                <p className="text-sm font-medium text-blue-700">
-                  Trusted Care With Heart Since 2010
-                </p>
-              </motion.div>
+              <span>View All Services Overview</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight"
-              >
-                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                  Best Aya
-                </span>{" "}
-                & Nursing <br />
-                <span className="text-gray-900">Services in Howrah</span>
-              </motion.h1>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {SERVICES_DATA.map((service) => (
+              <ServiceCard key={service.slug} service={service} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="text-xl text-gray-600 leading-relaxed"
-              >
-                Delivering compassionate, professional care for your loved ones
-                with verified & trained staff. Government registered and trusted
-                by 13000+ families across West Bengal.
-              </motion.p>
+      {/* 4. LOCAL COVERAGE NETWORK */}
+      <section className="py-16 md:py-20 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
+              LOCAL COVERAGE NETWORK
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Serving Howrah, Kolkata &amp; Hooghly Corridors
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              Fast caregiver dispatch from our Shibpur Head Office across 25+
+              neighborhoods and major hospitals.
+            </p>
+          </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="grid grid-cols-2 gap-4 py-4"
+          <div className="grid md:grid-cols-3 gap-6">
+            {COVERAGE_HUBS.map((hub) => {
+              const hubPhoto =
+                hub.id === "howrah"
+                  ? { src: office2Img, alt: "Shivaya MPC Shibpur Howrah Head Office" }
+                  : hub.id === "kolkata"
+                  ? { src: patientCareImg, alt: "Indian nurse caring for patient across Kolkata" }
+                  : { src: elderlyCareImg, alt: "Indian Aya assisting seniors across Hooghly and Dankuni" };
+
+              return (
+              <div
+                key={hub.id}
+                className="rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden flex flex-col justify-between"
               >
-                {[
-                  { icon: CheckCircle2, text: "24×7 Emergency Support" },
-                  { icon: CheckCircle2, text: "Govt. Registered Agency" },
-                  { icon: CheckCircle2, text: "Verified & Trained Staff" },
-                  { icon: CheckCircle2, text: "Affordable Care Plans" },
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <item.icon className="w-5 h-5 text-blue-600" />
-                    <span className="text-sm font-medium text-gray-700">
-                      {item.text}
+                <div>
+                  <div className="relative aspect-[16/9] overflow-hidden bg-slate-200">
+                    <img
+                      src={hubPhoto.src}
+                      alt={hubPhoto.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50/95 text-emerald-700 border border-emerald-200 shadow-sm">
+                      {hub.badge}
                     </span>
                   </div>
-                ))}
-              </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="flex flex-col sm:flex-row gap-4 pt-4"
-              >
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg px-8 hover:shadow-blue-500/30"
-                  asChild
-                >
-                  <a href="/contact" className="flex items-center">
-                    <MessageCircle className="w-5 h-5 mr-2" /> Book Aya / Nurse
-                    Now <ArrowRight className="ml-2 w-5 h-5" />
-                  </a>
-                </Button>
-              </motion.div>
-            </motion.div>
+                  <div className="p-6 pb-0">
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <div className="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-lg font-extrabold text-slate-900">
+                        {hub.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {hub.description}
+                    </p>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-                <div className="aspect-square overflow-hidden">
-                  <motion.img
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 1 }}
-                    src={heroImage}
-                    alt="Professional caregiver providing compassionate elderly care at home"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  />
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {hub.areas.slice(0, 8).map((area) => (
+                        <span
+                          key={area}
+                          className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700"
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
-                  className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg max-w-xs border border-blue-200"
+                <div className="mx-6 mb-6 mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                  <Link
+                    to="/service-areas"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
+                  >
+                    <span>Explore All Areas</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  {hub.hasMap && (
+                    <a
+                      href={COMPANY.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-slate-600 hover:text-brand-600 underline underline-offset-2"
+                    >
+                      Google Map
+                    </a>
+                  )}
+                </div>
+              </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. OFFICIAL REGISTRATION & LEGAL ACCOUNTABILITY */}
+      <VerificationTrustSection />
+
+      {/* 6. FLEXIBLE SHIFT SCHEDULES */}
+      <ShiftSchedules />
+
+      {/* 7. WHY FAMILIES TRUST US & VERIFIED CLIENT REVIEWS */}
+      <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
+              TRUSTED CARE SINCE {COMPANY.sinceYear}
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Why Families Choose Shivaya MPC Pvt. Ltd.
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              {COMPANY.familiesServed} happy families • {COMPANY.verifiedStaff}{" "}
+              trained staff • 24×7 emergency support
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {LOCAL_PILLARS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-soft flex items-start gap-4"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-blue-100 rounded-lg">
-                      <Heart className="w-6 h-6 text-blue-600" />
+                  <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-extrabold text-slate-900">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Real Family Reviews (Stable 3-column Grid — Zero Layout Shift) */}
+          <div className="pt-8 border-t border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+                  VERIFIED CLIENT FEEDBACK
+                </p>
+                <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  What Families Across Howrah &amp; Kolkata Say
+                </h3>
+              </div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-soft text-xs font-bold text-slate-800">
+                <Users className="w-4 h-4 text-brand-600" />
+                <span>{COMPANY.familiesServed} Families Served</span>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {CLIENT_REVIEWS.map((review) => (
+                <article
+                  key={review.name}
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-0.5 text-amber-400">
+                        {Array.from({ length: review.rating }).map((_, idx) => (
+                          <Star
+                            key={idx}
+                            className="w-4 h-4 fill-amber-400 text-amber-400"
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100">
+                        {review.service}
+                      </span>
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      &ldquo;{review.text}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-sm font-bold shrink-0">
+                      {review.name.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900">
-                        <AutoCounter end={13000} suffix="+" /> Happy Families
+                      <p className="text-sm font-bold text-slate-900">
+                        {review.name}
                       </p>
-                      <p className="text-sm text-gray-600">
-                        Trusted since 2010
-                      </p>
+                      <p className="text-xs text-slate-500">{review.location}</p>
                     </div>
                   </div>
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Badges Section */}
-      <section className="bg-white py-12 border-y border-blue-100">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { icon: Shield, text: "Govt. Registered", raw: "263036" },
-              {
-                icon: UserCheck,
-                text: "Verified Staff",
-                count: 3000,
-                suffix: "+",
-              },
-              {
-                icon: Clock,
-                text: "24×7 Support",
-                count: 365,
-                suffix: " Days",
-              },
-              {
-                icon: Star,
-                text: "Trusted by Families",
-                count: 13000,
-                suffix: "+",
-              },
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <div className="bg-gradient-to-br from-white to-blue-50 p-6 rounded-2xl shadow-lg border border-blue-200 text-center">
-                  <div className="inline-flex p-4 rounded-2xl bg-blue-100 mb-4">
-                    <item.icon className="w-8 h-8 text-blue-700" />
-                  </div>
-                  <p className="text-sm font-medium text-gray-800 mb-2">
-                    {item.text}
-                  </p>
-                  <p className="text-2xl font-bold text-blue-700">
-                    {item.raw ? (
-                      item.raw
-                    ) : (
-                      <AutoCounter
-                        end={item.count}
-                        duration={2.5}
-                        suffix={item.suffix}
-                      />
-                    )}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="py-20 md:py-28 bg-white relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-50/30" />
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="text-center mb-16 space-y-6"
-          >
-            <motion.div className="inline-block px-6 py-2 bg-blue-100 rounded-full border border-blue-200">
-              <p className="text-sm font-medium text-blue-700">Our Services</p>
-            </motion.div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Compassionate Care Services
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Professional healthcare and manpower services tailored to your
-              family's needs across Howrah & Kolkata
-            </p>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, index) => (
-              <ServiceCard key={index} {...service} delay={index * 0.1} />
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="text-center mt-12"
-          >
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
-              asChild
-            >
-              <a href="/services" className="flex items-center gap-2">
-                View All Services <ChevronRight className="w-5 h-5" />
-              </a>
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-blue-50 relative">
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="text-center mb-16 space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 px-6 py-2 bg-blue-100 rounded-full border border-blue-200">
-              <Award className="w-4 h-4 text-blue-600" />
-              <p className="text-sm font-medium text-blue-700">Why Choose Us</p>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Why Families Trust SHIVAYA MPC PVT. LTD.
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Committed to providing reliable, compassionate care with dignity
-              and respect
-            </p>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {whyChooseUs.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="flex gap-4 p-6 rounded-2xl bg-white border border-blue-200 shadow-lg hover:shadow-xl"
-              >
-                <div className="flex-shrink-0">
-                  <div className="p-3 rounded-xl bg-blue-100">
-                    <item.icon className="w-6 h-6 text-blue-700" />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-gray-900">{item.title}</h3>
-                  <p className="text-sm text-gray-600">{item.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 md:py-28 bg-white relative overflow-hidden">
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="text-center mb-16 space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 px-6 py-2 bg-blue-100 rounded-full border border-blue-200">
-              <Star className="w-4 h-4 text-blue-600" />
-              <p className="text-sm font-medium text-blue-700">
-                Client Stories
-              </p>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              What Families Say About Us
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Real stories from families who trusted us with their loved ones'
-              care
-            </p>
-          </motion.div>
-
-          <div className="relative max-w-6xl mx-auto">
-            <div className="flex justify-center gap-2 mb-8">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentTestimonial(index)}
-                  className={cn(
-                    "w-3 h-3 rounded-full transition-all duration-300",
-                    currentTestimonial === index
-                      ? "bg-blue-600 w-8"
-                      : "bg-blue-200"
-                  )}
-                />
-              ))}
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {testimonials.map((testimonial, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{
-                    opacity: currentTestimonial === index ? 1 : 0.7,
-                    scale: currentTestimonial === index ? 1 : 0.95,
-                  }}
-                  transition={{ duration: 0.3 }}
-                  className={cn(
-                    "transition-all duration-300",
-                    currentTestimonial === index ? "lg:col-span-2" : ""
-                  )}
-                >
-                  <TestimonialCard {...testimonial} delay={index * 0.1} />
-                </motion.div>
+                </article>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Service Areas */}
-      <section className="py-20 bg-gradient-to-b from-white to-blue-50">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">
-              Service Areas
-            </h3>
-            <p className="text-lg text-gray-600">
-              Serving families across Howrah, Kolkata & surrounding regions
-            </p>
-          </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
-            {[
-              "Howrah",
-              "Kolkata",
-              "Shibpur",
-              "Bally",
-              "Salap",
-              "Kona",
-              "Jagadishpur",
-              "Chamrail",
-              "Dankuni",
-              "Santragachi",
-              "Mouri",
-              "Andul",
-              "B.Garden",
-              "Shalimar",
-              "Salkia",
-              "Kadamtala",
-              "Dasnagar",
-              "Ramrajatala",
-              "Chatterjeehat",
-              "Nabanna",
-              "Carry Road",
-              "Baksara",
-            ].map((area, index) => (
-              <motion.div
-                key={area}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="flex items-center gap-2 p-4 bg-white rounded-xl border border-blue-200 hover:border-blue-300 hover:shadow-md transition-all"
-              >
-                <MapPin className="w-4 h-4 text-blue-600" />
-                <span className="font-medium text-gray-800">{area}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 8. FREQUENTLY ASKED QUESTIONS */}
+      <FaqSection />
 
-      {/* CTA Section */}
-      <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-800" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(217,91%,60%,0.1)_0%,transparent_70%)]" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="space-y-8"
+      {/* 9. URGENT CONVERSION STRIP */}
+      <section className="bg-brand-600 text-white py-12 border-t border-brand-500">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-white/15">
+            <Clock className="w-3.5 h-3.5" />
+            <span>24×7 Emergency Care &amp; Same-Day Placement</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Need Urgent Aya, Nurse, or Attendant Support Today?
+          </h2>
+          <p className="text-sm sm:text-base text-brand-50 max-w-2xl mx-auto">
+            Speak directly with our Shibpur care coordination desk for verified
+            profiles and immediate dispatch.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <a
+              href={`tel:${COMPANY.primaryPhone}`}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-brand-700 hover:bg-brand-50 font-extrabold text-sm sm:text-base shadow-sm transition-colors"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-white">
-                Need Urgent Aya or Nursing Support in Howrah?
-              </h2>
-              <p className="text-xl text-white/90">
-                We're available 24×7 for emergency care and immediate support
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Button
-                  size="lg"
-                  className="bg-white text-blue-700 hover:bg-white/90 text-lg px-8 hover:shadow-xl"
-                  asChild
-                >
-                  <a href="tel:9123810337" className="flex items-center">
-                    <Phone className="w-5 h-5 mr-2" /> Call Now: 9123810337
-                  </a>
-                </Button>
-
-                <Button
-                  size="lg"
-                  className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 hover:shadow-xl"
-                  asChild
-                >
-                  <a href="tel:8910543334" className="flex items-center">
-                    <Phone className="w-5 h-5 mr-2" /> Call Now: 8910543334
-                  </a>
-                </Button>
-
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-blue-700 border-white hover:bg-white/10 text-lg"
-                  asChild
-                >
-                  <a href="/contact" className="flex items-center">
-                    <MessageCircle className="w-5 h-5 mr-2" /> Send WhatsApp
-                    Enquiry
-                  </a>
-                </Button>
-              </div>
-
-              <p className="text-white/70 text-sm mt-4">
-                Available 24×7 • Emergency Response • Same-day Service
-              </p>
-            </motion.div>
+              <Phone className="w-4 h-4" />
+              <span>Call {COMPANY.primaryPhoneFormatted}</span>
+            </a>
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-sm transition-colors border border-emerald-500"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Send WhatsApp Enquiry</span>
+            </a>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 
