@@ -44,7 +44,7 @@ const Footer = () => {
             <div className="rounded-xl bg-slate-800/80 border border-slate-700/80 p-3.5 space-y-1.5 text-xs">
               <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>100% Aadhaar &amp; ID Verified Staff</span>
+                <span>100% Aadhaar, Voter &amp; ID Verified Staff</span>
               </div>
               <p className="text-slate-400">
                 <strong className="text-slate-200">CIN:</strong> {COMPANY.cin}

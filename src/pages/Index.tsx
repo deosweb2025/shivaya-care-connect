@@ -30,6 +30,7 @@ import { SERVICES_DATA } from "@/data/services";
 import { ServiceCard } from "@/components/ServiceCard";
 import { PincodeChecker } from "@/components/PincodeChecker";
 import { VerificationTrustSection } from "@/components/VerificationTrustSection";
+import { BusinessProfileSection } from "@/components/BusinessProfileSection";
 import { ShiftSchedules } from "@/components/ShiftSchedules";
 import { FaqSection } from "@/components/FaqSection";
 
@@ -478,10 +479,13 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 8. FREQUENTLY ASKED QUESTIONS */}
+      {/* 8. UDYAM REGISTRATION & BUSINESS PROFILE BANNER */}
+      <BusinessProfileSection />
+
+      {/* 9. FREQUENTLY ASKED QUESTIONS */}
       <FaqSection />
 
-      {/* 9. URGENT CONVERSION STRIP */}
+      {/* 10. URGENT CONVERSION STRIP */}
       <section className="bg-brand-600 text-white py-12 border-t border-brand-500">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-white/15">
