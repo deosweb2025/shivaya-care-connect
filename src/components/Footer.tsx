@@ -8,7 +8,7 @@ import {
   ExternalLink,
   Clock,
 } from "lucide-react";
-import logo from "@/assets/logo.jpeg";
+import { BrandLogo } from "@/components/BrandLogo";
 import { COMPANY, getWhatsAppUrl } from "@/data/company";
 import { SERVICES_DATA } from "@/data/services";
 
@@ -19,17 +19,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand & Official Registration */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-3">
-              <img
-                src={logo}
-                alt="Shiva Aya Centre & MPC PVT. LTD Logo"
-                className="h-12 w-12 rounded-full object-cover border-2 border-brand-400/50"
-              />
+            <Link to="/" className="flex items-center gap-3.5 group">
+              <BrandLogo variant="footer" />
               <div>
-                <h3 className="text-base font-extrabold text-white tracking-tight">
+                <h3 className="text-lg font-extrabold text-white tracking-tight leading-snug">
                   {COMPANY.shortName}
                 </h3>
-                <p className="text-xs text-brand-300 font-semibold">
+                <p className="text-xs text-brand-300 font-bold mt-0.5">
                   {COMPANY.iso} Certified Agency
                 </p>
               </div>
