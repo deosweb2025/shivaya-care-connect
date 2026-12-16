@@ -11,7 +11,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <main className="min-h-[75vh] bg-[#fcfdfd] flex items-center justify-center px-4 py-16">
+    <main className="min-h-[75vh] bg-[#fcfdfd] flex items-center justify-center px-4 py-8">
       <div className="max-w-lg w-full text-center space-y-6">
         <p className="text-7xl font-extrabold text-brand-100 select-none">404</p>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">

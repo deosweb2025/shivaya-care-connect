@@ -13,7 +13,7 @@ const ServiceAreas = () => {
   return (
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-14 md:py-20 border-b border-slate-100">
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-7 md:py-10 border-b border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider">
             <MapPin className="w-4 h-4" />
@@ -49,7 +49,7 @@ const ServiceAreas = () => {
       <PincodeChecker />
 
       {/* Hubs & Neighborhood Pills */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-8 md:py-11 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {COVERAGE_HUBS.map((hub) => {
             const matchedAreas = normalized
@@ -111,7 +111,7 @@ const ServiceAreas = () => {
                     <a
                       key={area}
                       href={getWhatsAppUrl(
-                        `Hello Shivaya MPC Pvt. Ltd., I need an Aya / Nurse / Attendant in ${area}.`
+                        `Hello Shiva Aya Centre & MPC PVT. LTD, I need an Aya / Nurse / Attendant in ${area}.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"

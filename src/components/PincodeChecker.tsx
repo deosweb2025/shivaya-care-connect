@@ -45,7 +45,7 @@ export const PincodeChecker = () => {
   return (
     <section
       id="pincode-checker"
-      className="bg-brand-900 text-white py-12 md:py-14 border-y border-brand-800"
+      className="bg-brand-900 text-white py-6 md:py-8 border-y border-brand-800"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -130,7 +130,7 @@ export const PincodeChecker = () => {
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                   <a
                     href={getWhatsAppUrl(
-                      `Hello Shivaya MPC Pvt. Ltd., I checked availability for Pincode ${result.pincode} (${result.info.hub}). Please share verified Aya / Nurse options.`
+                      `Hello Shiva Aya Centre & MPC PVT. LTD, I checked availability for Pincode ${result.pincode} (${result.info.hub}). Please share verified Aya / Nurse options.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

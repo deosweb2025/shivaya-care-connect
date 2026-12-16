@@ -26,7 +26,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     src: office1,
     title: "Shivaya MPC Head Office Interior",
     category: "Office & Desk",
-    alt: "Shivaya MPC Pvt. Ltd. office interior in Shibpur, Howrah",
+    alt: "Shiva Aya Centre & MPC PVT. LTD office interior in Shibpur, Howrah",
   },
   {
     src: office2,
@@ -108,7 +108,7 @@ const Gallery = () => {
   return (
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* Header */}
-      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-14 md:py-20 border-b border-slate-100">
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-7 md:py-10 border-b border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider">
             <Camera className="w-4 h-4" />
@@ -147,7 +147,7 @@ const Gallery = () => {
       </section>
 
       {/* Photo Grid */}
-      <section className="py-14 md:py-20 bg-white">
+      <section className="py-8 md:py-11 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleItems.map((item) => (

@@ -15,14 +15,14 @@ import { SERVICES_DATA } from "@/data/services";
 const Footer = () => {
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 pb-20 md:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand & Official Registration */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3">
               <img
                 src={logo}
-                alt="Shivaya MPC Pvt. Ltd. Logo"
+                alt="Shiva Aya Centre & MPC PVT. LTD Logo"
                 className="h-12 w-12 rounded-full object-cover border-2 border-brand-400/50"
               />
               <div>
@@ -194,7 +194,7 @@ const Footer = () => {
         {/* Bottom Legal Bar */}
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p className="text-center sm:text-left">
-            © {new Date().getFullYear()} Shivaya MPC PVT. LTD. Design &amp;
+            © {new Date().getFullYear()} Shiva Aya Centre & MPC PVT. LTD Design &amp;
             Developed By{" "}
             <a
               href="https://www.teamdeoskolkata.in/"

@@ -30,7 +30,7 @@ const ServiceDetail = () => {
   return (
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* Breadcrumb + Split Hero */}
-      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-12 md:py-16 border-b border-slate-100">
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-7 md:py-10 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
@@ -84,7 +84,7 @@ const ServiceDetail = () => {
                 </a>
                 <a
                   href={getWhatsAppUrl(
-                    `Hello Shivaya MPC Pvt. Ltd., I want to enquire about ${service.title}. Please share available caregiver profiles and charges.`
+                    `Hello Shiva Aya Centre & MPC PVT. LTD, I want to enquire about ${service.title}. Please share available caregiver profiles and charges.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -118,7 +118,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* Care Duties + Common Booking Scenarios */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-8 md:py-11 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -183,7 +183,7 @@ const ServiceDetail = () => {
       <ShiftSchedules />
 
       {/* Cross-links to Other Services */}
-      <section className="py-14 bg-slate-50 border-t border-slate-200">
+      <section className="py-7 md:py-9 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold text-slate-900 mb-6">
             Explore Other Services

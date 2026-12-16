@@ -19,9 +19,9 @@ const SHIFT_IMAGES = {
 
 export const ShiftSchedules = () => {
   return (
-    <section className="py-16 md:py-24 bg-white border-t border-slate-100">
+    <section className="py-8 md:py-12 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-7 md:mb-9">
           <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
             FLEXIBLE CARE SCHEDULES
           </p>

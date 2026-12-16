@@ -54,7 +54,7 @@ const About = () => {
   return (
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-14 md:py-20 border-b border-slate-100">
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-7 md:py-10 border-b border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider">
             <Award className="w-4 h-4" />
@@ -74,7 +74,7 @@ const About = () => {
       </section>
 
       {/* Stats Strip */}
-      <section className="bg-white border-b border-slate-100 py-10">
+      <section className="bg-white border-b border-slate-100 py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {STATS.map((stat) => (
@@ -95,7 +95,7 @@ const About = () => {
       </section>
 
       {/* Story + Real Office Photos */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-8 md:py-11 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
@@ -140,7 +140,7 @@ const About = () => {
             <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-soft aspect-[4/3]">
               <img
                 src={office1}
-                alt="Shivaya MPC Pvt. Ltd. Shibpur Office"
+                alt="Shiva Aya Centre & MPC PVT. LTD Shibpur Office"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
@@ -161,9 +161,9 @@ const About = () => {
       <VerificationTrustSection />
 
       {/* 4-Step Vetting Process */}
-      <section className="py-16 md:py-20 bg-white border-t border-slate-100">
+      <section className="py-8 md:py-11 bg-white border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8">
             <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
               OUR QUALITY PROCESS
             </p>
@@ -202,7 +202,7 @@ const About = () => {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 bg-brand-900 text-white">
+      <section className="py-7 md:py-9 bg-brand-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-200">
             <Clock className="w-4 h-4 text-emerald-400" />

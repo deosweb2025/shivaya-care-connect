@@ -72,7 +72,7 @@ const Index = () => {
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* 1. HERO SPLIT SECTION */}
       <section className="relative bg-gradient-to-b from-brand-50/70 via-white to-slate-50 border-b border-slate-100 overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-10 lg:py-12">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & Trust Conversion Stack */}
             <div className="lg:col-span-7 min-w-0 space-y-6">
@@ -243,9 +243,9 @@ const Index = () => {
       <PincodeChecker />
 
       {/* 3. OUR DEDICATED CARE SERVICES (6 PHOTO CARDS) */}
-      <section id="services" className="py-16 md:py-24 bg-white">
+      <section id="services" className="py-8 md:py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
                 COMPREHENSIVE HOME HEALTHCARE &amp; MANPOWER
@@ -277,9 +277,9 @@ const Index = () => {
       </section>
 
       {/* 4. LOCAL COVERAGE NETWORK */}
-      <section className="py-16 md:py-20 bg-white border-t border-slate-100">
+      <section className="py-8 md:py-11 bg-white border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8">
             <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
               LOCAL COVERAGE NETWORK
             </p>
@@ -380,14 +380,14 @@ const Index = () => {
       <ShiftSchedules />
 
       {/* 7. WHY FAMILIES TRUST US & VERIFIED CLIENT REVIEWS */}
-      <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-100">
+      <section className="py-8 md:py-12 bg-slate-50 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8">
             <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
               TRUSTED CARE SINCE {COMPANY.sinceYear}
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Why Families Choose Shivaya MPC Pvt. Ltd.
+              Why Families Choose Shiva Aya Centre & MPC PVT. LTD
             </h2>
             <p className="mt-3 text-base text-slate-600">
               {COMPANY.familiesServed} happy families • {COMPANY.verifiedStaff}{" "}
@@ -395,7 +395,7 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             {LOCAL_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
@@ -486,7 +486,7 @@ const Index = () => {
       <FaqSection />
 
       {/* 10. URGENT CONVERSION STRIP */}
-      <section className="bg-brand-600 text-white py-12 border-t border-brand-500">
+      <section className="bg-brand-600 text-white py-7 md:py-8 border-t border-brand-500">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-white/15">
             <Clock className="w-3.5 h-3.5" />

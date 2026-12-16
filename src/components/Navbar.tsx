@@ -55,23 +55,23 @@ export const Navbar = () => {
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between py-2.5 gap-2 sm:gap-4">
+          <div className="flex items-center justify-between py-2 gap-2 sm:gap-3">
             {/* Brand */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none"
+              className="flex items-center gap-2 sm:gap-2.5 min-w-0 group focus:outline-none"
             >
               <img
                 src={logo}
-                alt="Shivaya MPC Pvt. Ltd. SMPC Logo"
-                className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full object-cover border border-slate-200 shadow-sm group-hover:border-brand-300 transition-colors"
+                alt="Shiva Aya Centre & MPC PVT. LTD SMPC Logo"
+                className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover border border-slate-200 shadow-sm group-hover:border-brand-300 transition-colors"
               />
               <div className="leading-tight min-w-0">
-                <div className="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">
+                <div className="text-xs sm:text-sm xl:text-base font-extrabold tracking-tight text-slate-900 truncate">
                   {COMPANY.brandPrefix}{" "}
                   <span className="text-brand-600">{COMPANY.brandHighlight}</span>
                 </div>
-                <p className="text-[10px] sm:text-xs font-medium text-slate-500 truncate">
+                <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 truncate">
                   ISO 9001:2015 • Govt. Regd. Healthcare Agency
                 </p>
               </div>
@@ -80,7 +80,7 @@ export const Navbar = () => {
             {/* Desktop Nav */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-6"
+              className="hidden lg:flex items-center gap-3.5 xl:gap-5"
             >
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.to);
@@ -89,7 +89,7 @@ export const Navbar = () => {
                     key={link.to}
                     to={link.to}
                     className={cn(
-                      "text-sm font-semibold transition-colors whitespace-nowrap py-1 border-b-2",
+                      "text-[13px] xl:text-sm font-semibold transition-colors whitespace-nowrap py-1 border-b-2",
                       active
                         ? "text-brand-600 border-brand-600"
                         : "text-slate-700 border-transparent hover:text-brand-600"
@@ -102,21 +102,21 @@ export const Navbar = () => {
             </nav>
 
             {/* Right Action CTAs */}
-            <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
               <a
                 href={`tel:${COMPANY.primaryPhone}`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 xl:py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs xl:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
                 <span>Call: {COMPANY.primaryPhoneFormatted}</span>
               </a>
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 xl:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs xl:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
                 <span>WhatsApp</span>
               </a>
             </div>

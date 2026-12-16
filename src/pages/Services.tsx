@@ -10,7 +10,7 @@ const Services = () => {
   return (
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-14 md:py-20 border-b border-slate-100">
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-7 md:py-10 border-b border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
@@ -47,7 +47,7 @@ const Services = () => {
       </section>
 
       {/* Services 6-Card Grid */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-8 md:py-11 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {SERVICES_DATA.map((service) => (

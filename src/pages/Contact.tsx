@@ -57,7 +57,7 @@ const Contact = () => {
 
     setIsSubmitting(true);
 
-    const whatsappMessage = `Hello Shivaya MPC Pvt. Ltd., I would like to request a priority callback.
+    const whatsappMessage = `Hello Shiva Aya Centre & MPC PVT. LTD, I would like to request a priority callback.
 
 *Name:* ${name.trim()}
 *Mobile:* ${mobile.trim()}
@@ -85,7 +85,7 @@ const Contact = () => {
   return (
     <main className="min-h-screen bg-[#fcfdfd]">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-14 md:py-20 border-b border-slate-100">
+      <section className="bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-7 md:py-10 border-b border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
             ALWAYS ACCESSIBLE • 24×7 HELPLINE
@@ -103,7 +103,7 @@ const Contact = () => {
       </section>
 
       {/* Main Split: Office & Helplines (Left) + Priority Callback Form (Right) */}
-      <section className="py-14 md:py-20 bg-white">
+      <section className="py-8 md:py-11 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct Office & Helplines */}
           <div className="lg:col-span-5 space-y-6">
@@ -373,7 +373,7 @@ const Contact = () => {
       </section>
 
       {/* Google Map Embed */}
-      <section className="py-14 bg-slate-50 border-t border-slate-200">
+      <section className="py-7 md:py-9 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -386,7 +386,7 @@ const Contact = () => {
 
           <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-card bg-white">
             <iframe
-              title="Shivaya MPC Pvt. Ltd. Shibpur Howrah Map"
+              title="Shiva Aya Centre & MPC PVT. LTD Shibpur Howrah Map"
               src={COMPANY.mapEmbedUrl}
               width="100%"
               height="420"

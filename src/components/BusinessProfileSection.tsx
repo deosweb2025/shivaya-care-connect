@@ -44,7 +44,7 @@ export const BusinessProfileSection = () => {
   return (
     <section
       aria-labelledby="business-profile-heading"
-      className="py-16 md:py-24 bg-[#f4f9fc] border-t border-slate-100"
+      className="py-8 md:py-12 bg-[#f4f9fc] border-t border-slate-100"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">

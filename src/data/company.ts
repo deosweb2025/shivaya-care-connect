@@ -1,7 +1,7 @@
 export const COMPANY = {
-  shortName: "SHIVAYA MPC PVT. LTD.",
-  brandPrefix: "Shivaya",
-  brandHighlight: "MPC Pvt. Ltd.",
+  shortName: "Shiva Aya Centre & MPC PVT. LTD",
+  brandPrefix: "Shiva Aya Centre &",
+  brandHighlight: "MPC PVT. LTD",
   fullName: "SHIVAYA MANPOWER & PLACEMENT CONSULTANCY PVT. LTD.",
   tagline: "ISO 9001:2015 Certified • Govt. Registered Care & Manpower Agency",
   iso: "ISO 9001 : 2015",
@@ -37,7 +37,7 @@ export const COMPANY = {
 };
 
 export const getWhatsAppUrl = (
-  message = "Hello Shivaya MPC Pvt. Ltd., I would like to enquire about booking a verified Aya / Nurse / Attendant."
+  message = "Hello Shiva Aya Centre & MPC PVT. LTD, I would like to enquire about booking a verified Aya / Nurse / Attendant."
 ) => `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export interface PincodeZoneInfo {
@@ -295,7 +295,7 @@ export const SHIFT_TIERS = [
     ],
     ctaLabel: "WhatsApp for 24-Hr Care",
     ctaHref: getWhatsAppUrl(
-      "Hello Shivaya MPC Pvt. Ltd., I need a 24-Hour Live-In Caregiver / Aya. Please share availability and charges."
+      "Hello Shiva Aya Centre & MPC PVT. LTD, I need a 24-Hour Live-In Caregiver / Aya. Please share availability and charges."
     ),
     isExternal: true,
   },
